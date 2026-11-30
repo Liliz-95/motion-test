@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>弹力绳装备表</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f2ee; --surface:#ffffff; --fg:#26211d; --muted:#7a7068; --line:#e4ddd5;
+  --accent:#d0621f; --accent-soft:#fbe9dd; --ok:#3d8b5a; --ok-soft:#e3f1e8;
+  --r10:#e8c01e; --r20:#3aa35a; --r25:#8a4fc6; --r30:#d23b3b; --r40:#2f6fd6;
+  --num:"Barlow Condensed","PingFang SC",sans-serif;
+  --body:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;margin:0}
+.intro{margin:0;color:var(--muted);font-size:14px}
+header{display:flex;flex-direction:column;gap:6px}
+
+/* 今天练什么 */
+.today{background:var(--accent);color:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.today .big{font-family:var(--num);font-size:30px;font-weight:600;line-height:1.1;white-space:nowrap}
+.today .sub{font-size:13px;opacity:.92}
+.today button{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.65);background:transparent;color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.today button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* 预挂原则 */
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rules h2{font-size:16px;margin:0}
+.rules ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.rules ol b{color:var(--accent)}
+.rules .warn{margin:0;font-size:13px;color:var(--muted)}
+
+/* 装备 */
+details.gear{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.gear summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.gear ul{margin:8px 0 2px;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:3px}
+
+.sec{font-size:13px;color:var(--muted);margin:8px 0 -4px;letter-spacing:.06em}
+.legend{font-size:13px;color:var(--muted);margin:0}
+
+/* 排期 */
+.sched{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 0;display:flex;flex-direction:column}
+.wk{font-size:12px;color:var(--muted);letter-spacing:.06em;padding:8px 14px 2px}
+.ses{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:none;border-top:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.wk+.ses{border-top:none}
+.ses .d{font-family:var(--num);font-size:18px;font-weight:600;width:52px;font-variant-numeric:tabular-nums;flex:none}
+.ses .w{font-size:13px;color:var(--muted);width:28px;flex:none}
+.ses .tm{font-size:13px;color:var(--muted);width:64px;flex:none;font-variant-numeric:tabular-nums}
+.ses .pr{flex:1;min-width:0;font-weight:600}
+.ses .pr small{font-weight:400;color:var(--accent);margin-left:6px}
+.ses.today{background:var(--accent-soft)}
+.ses:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* 流程 */
+.flow{display:flex;flex-direction:column;gap:12px}
+.flow details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.flow summary{cursor:pointer;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:32px}
+.flow summary small{font-weight:400;color:var(--muted);font-size:13px;text-align:right}
+.pbody{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.blk{display:flex;flex-direction:column;gap:8px}
+.blk h3{font-size:12px;color:var(--muted);letter-spacing:.06em;margin:0;font-weight:600}
+.st{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.st svg{flex:none;display:block}
+.stmid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pos{font-size:13px;color:var(--muted)}
+.ropes{display:flex;flex-wrap:wrap;gap:4px}
+.rope{font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;font-variant-numeric:tabular-nums;border:1.5px solid;white-space:nowrap}
+.rope.off{background:transparent;color:var(--muted);border-style:dashed}
+.tools{display:flex;flex-direction:column;gap:6px;flex:none;width:80px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);text-align:center}
+.tool.pre{border:1.5px dashed var(--muted);border-radius:8px;padding:4px 2px 5px}
+.tool.pre svg{opacity:.5}
+.tool .pretag{font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap}
+.exh{display:flex;flex-direction:column;gap:2px}
+.exn{display:flex;gap:8px;align-items:baseline;font-weight:600}
+.exn b{font-family:var(--num);color:var(--accent);min-width:14px;font-size:17px}
+.exn .lbs{margin-left:auto;font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exnote{font-size:13px;color:var(--muted);margin:0}
+.swap{background:var(--accent-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.swh{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);flex-wrap:wrap}
+.cost{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--surface);color:var(--ok);border:1px solid var(--ok)}
+.swap small{font-size:12px;color:var(--muted)}
+.down{text-align:center;color:var(--accent);font-size:16px;line-height:1}
+.swap ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>弹力绳装备表</h1>
+    <p class="intro">练前打开，照着装。绳子开练前一次挂满，中途只卸杆子、换脚踩、挪挂点，不解扣。</p>
+  </header>
+
+  <section class="today" id="today" aria-live="polite"></section>
+
+  <section class="rules">
+    <h2>预挂原则</h2>
+    <ol>
+      <li><b>一次挂满：</b>开练前把这一练要用的绳子全扣好，不用的先挂着。</li>
+      <li><b>放空不受力：</b>不踩、不拉的那根捏在手里或垂着就行，不用卸。踩哪根，哪根受力。</li>
+      <li><b>同扣预挂：</b>下一步要用的手柄、脚环，提前扣在同一个绳扣上。切换时只卸杆子或只卸手柄，工具已经在绳上了。</li>
+    </ol>
+    <p class="warn">注意：放空的绳子收好，别缠脚；换脚踩之前先看一眼颜色，确认踩的是哪根。</p>
+  </section>
+
+  <details class="gear" open>
+    <summary>你的装备</summary>
+    <ul>
+      <li>5挂点门锚带 ×1（从上到下1–5号挂点），手柄 ×2 对，杆子 ×1，脚环 ×1 对</li>
+      <li>门锚带练前装一次，练完再拆。中途换高度只把绳子从一个挂点挪到另一个，不用开关门</li>
+      <li>绳子：10 黄 ×2、20 绿、25 紫、30 红、40 蓝。第二根10黄自带一对把手，摘不下来，专门踩着用</li>
+      <li>绳子颜色：<span class="rope" style="background:#e8c01e;border-color:#e8c01e;color:#3a2f00">10黄</span> <span class="rope" style="background:#3aa35a;border-color:#3aa35a;color:#fff">20绿</span> <span class="rope" style="background:#8a4fc6;border-color:#8a4fc6;color:#fff">25紫</span> <span class="rope" style="background:#d23b3b;border-color:#d23b3b;color:#fff">30红</span> <span class="rope" style="background:#2f6fd6;border-color:#2f6fd6;color:#fff">40蓝</span></li>
+    </ul>
+  </details>
+
+  <div class="sec">排期 · 点一行直接跳到那一练的装法</div>
+  <section class="sched" id="sched"></section>
+  <p class="legend">周三、周五、周日，三练轮着做，中间至少隔一天。周三、周五早上 6:15 开始；周日晚上练，尽量七点前练完。</p>
+
+  <div class="sec">练之前照着装</div>
+  <p class="legend">门上竖线是门锚带，橙点是这一步要挂的挂点（从上到下1–5号），彩色块是绳子和磅数，虚线块表示绳子挂着但不受力。图右侧虚线框里的工具，就是预挂在同一个绳扣上的手柄或脚环：已经扣在绳上了，只是还没轮到它，先不受力，切换时直接拿起来用。</p>
+  <section class="flow" id="flow"></section>
+</div>
+
+<script>
+/* ---------- 排期：周三/周五/周日轮转，锚点 2026-11-22（周日）= 第2练 ---------- */
+(function(){
+  var TRAIN_DAYS = {0:true, 3:true, 5:true}; /* 周日、周三、周五 */
+  var ANCHOR = new Date(2026, 10, 22);        /* 2026-11-22 周日 */
+  var ANCHOR_P = 2;
+  var WD = "日一二三四五六";
+
+  function dayOnly(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function practiceFor(date){
+    var dir = date >= ANCHOR ? 1 : -1;
+    var steps = 0, cur = new Date(ANCHOR);
+    while (dayOnly(cur).getTime() !== dayOnly(date).getTime()){
+      cur.setDate(cur.getDate() + dir);
+      if (TRAIN_DAYS[cur.getDay()]) steps += dir;
+      if (steps > 4000) break;
+    }
+    return ((ANCHOR_P - 1 + steps) % 3 + 3) % 3 + 1;
+  }
+  function timeLabel(d){
+    return d.getDay() === 0 ? "晚上" : "早上 6:15";
+  }
+
+  var today = dayOnly(new Date());
+  var sessions = [];
+  var cur = new Date(today);
+  while (sessions.length < 12){
+    if (TRAIN_DAYS[cur.getDay()]) sessions.push(new Date(cur));
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  /* 今天横幅 */
+  var tEl = document.getElementById("today");
+  var isToday = TRAIN_DAYS[today.getDay()];
+  var tp = practiceFor(isToday ? today : sessions[0]);
+  var tDate = isToday ? today : sessions[0];
+  tEl.innerHTML =
+    '<div><div class="big">' + (isToday ? "今天练第" + tp + "练" : "下一次第" + tp + "练") + '</div>' +
+    '<div class="sub">' + (isToday ? "今天" : (tDate.getMonth()+1) + "月" + tDate.getDate() + "日") +
+    " 周" + WD[tDate.getDay()] + " · " + timeLabel(tDate) + '</div></div>' +
+    '<button type="button" data-goto="' + tp + '">看装法</button>';
+
+  /* 排期表 */
+  var html = "", lastWk = "";
+  sessions.forEach(function(d){
+    var mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    var wk = (mon.getMonth()+1) + "月" + mon.getDate() + "日这周";
+    if (wk !== lastWk){ html += '<div class="wk">' + wk + '</div>'; lastWk = wk; }
+    var p = practiceFor(d);
+    var isT = d.getTime() === today.getTime();
+    html += '<button type="button" class="ses' + (isT ? " today" : "") + '" data-goto="' + p + '">' +
+      '<span class="d">' + (d.getMonth()+1) + "/" + d.getDate() + '</span>' +
+      '<span class="w">周' + WD[d.getDay()] + '</span>' +
+      '<span class="tm">' + timeLabel(d) + '</span>' +
+      '<span class="pr">第' + p + '练' + (isT ? "<small>今天</small>" : "") + '</span></button>';
+  });
+  document.getElementById("sched").innerHTML = html;
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-goto]");
+    if (!b) return;
+    var det = document.getElementById("practice-" + b.dataset.goto);
+    if (det){ det.open = true; det.scrollIntoView({behavior:"smooth", block:"start"}); }
+  });
+})();
+
+/* ---------- 三练装法（预挂版） ---------- */
+(function(){
+  var RC = {10:"#e8c01e", 20:"#3aa35a", 25:"#8a4fc6", 30:"#d23b3b", 40:"#2f6fd6"};
+  var RT = {10:"#3a2f00", 20:"#fff", 25:"#fff", 30:"#fff", 40:"#fff"};
+  var RN = {10:"黄", 20:"绿", 25:"紫", 30:"红", 40:"蓝"};
+  var POS = {top:"1号挂点（最高）", sideHigh:"2号挂点", sideMid:"3号挂点", sideLow:"4号挂点", bottom:"5号挂点（最低）", floor:"地上，脚踩", seat:"地上，坐在绳上", free:"不挂"};
+  var TOOL = {bar:"杆子", h1:"1个手柄", h2:"2个手柄", s1:"1个脚环", s2:"2个脚环", loop:"绳子扣成环"};
+  var DOT = {top:[22,7], sideHigh:[22,15.5], sideMid:[22,24], sideLow:[22,32.5], bottom:[22,41]};
+
+  function anchorSvg(pos){
+    if (DOT[pos]){
+      var xy = DOT[pos];
+      var dots = [7,15.5,24,32.5,41].map(function(v){ return '<circle cx="22" cy="' + v + '" r="1.8" fill="#7a7068"/>'; }).join("");
+      return '<svg viewBox="0 0 32 48" width="32" height="48" aria-hidden="true"><rect x="3" y="3" width="24" height="42" rx="1.5" fill="none" stroke="#7a7068" stroke-width="1.5"/><circle cx="8" cy="25" r="1.6" fill="#7a7068"/><line x1="22" y1="3" x2="22" y2="45" stroke="#7a7068" stroke-width="2.5"/>' + dots + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="4.6" fill="#d0621f" stroke="#f5f2ee" stroke-width="1.5"/></svg>';
+    }
+    if (pos === "floor" || pos === "seat")
+      return '<svg viewBox="0 0 32 48" width="32" height="48" aria-hidden="true"><line x1="1" y1="42" x2="31" y2="42" stroke="#7a7068" stroke-width="1.5"/><path d="M10 40 c0-8 2-14 6-14 s5 4 4 9 l-1 5 z" fill="#d0621f"/></svg>';
+    return '<svg viewBox="0 0 32 48" width="32" height="48" aria-hidden="true"><circle cx="16" cy="24" r="10" fill="none" stroke="#7a7068" stroke-width="1.5" stroke-dasharray="3 3"/></svg>';
+  }
+  function handle(x){ return '<rect x="' + x + '" y="5" width="13" height="22" rx="6.5" fill="none" stroke="#26211d" stroke-width="3"/>'; }
+  function strap(y){ return '<rect x="9" y="' + y + '" width="30" height="9" rx="3" fill="#7a7068"/><circle cx="24" cy="' + (y+4.5) + '" r="2" fill="#f5f2ee"/>'; }
+  function toolSvg(t){
+    var inner = {
+      bar: '<rect x="2" y="13" width="44" height="6" rx="3" fill="#26211d"/><rect x="2" y="11" width="4" height="10" rx="1" fill="#26211d"/><rect x="42" y="11" width="4" height="10" rx="1" fill="#26211d"/>',
+      h1: handle(17.5), h2: handle(8) + handle(27),
+      s1: strap(11.5), s2: strap(5) + strap(18),
+      loop: '<ellipse cx="24" cy="16" rx="17" ry="10" fill="none" stroke="#e8c01e" stroke-width="3"/>'
+    }[t] || "";
+    return '<svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true">' + inner + '</svg>';
+  }
+  function chips(ropes){
+    return ropes.map(function(r){
+      var lb = typeof r === "number" ? r : r.lb;
+      var off = typeof r === "object" && r.off;
+      var style = off
+        ? 'border-color:' + RC[lb]
+        : 'background:' + RC[lb] + ';border-color:' + RC[lb] + ';color:' + RT[lb];
+      return '<span class="rope' + (off ? " off" : "") + '" style="' + style + '">' + lb + RN[lb] + (off ? (r.why ? " " + r.why : " 不受力") : "") + '</span>';
+    }).join("");
+  }
+  function station(s){
+    var tools = '<div class="tool">' + toolSvg(s.tool) + '<span>' + TOOL[s.tool] + '</span></div>';
+    if (s.pre)
+      tools += '<div class="tool pre">' + toolSvg(s.pre) + '<span>' + TOOL[s.pre] + '</span><span class="pretag">预挂 · 不受力</span></div>';
+    return '<div class="st">' + anchorSvg(s.pos) + '<div class="stmid"><div class="pos">' + POS[s.pos] + '</div><div class="ropes">' + chips(s.ropes) + '</div></div><div class="tools">' + tools + '</div></div>';
+  }
+  function off(lb, why){ return {lb: lb, off: true, why: why}; }
+
+  var PRACTICES = [
+    { p:1, open:true, muscle:"背 · 腹 · 臀腿 · 肩", summary:"切换2次：卸1次杆子、挪1次挂点，全程不用解扣", blocks:[
+      { k:"prep", st:[
+          {pos:"top", ropes:[40,30], tool:"bar", pre:"h1"},
+          {pos:"floor", ropes:[10], tool:"h2"}
+        ],
+        notes:[
+          "1号挂点：40蓝＋30红一次扣上杆子。同一个绳扣上再预挂1个手柄（扣在40蓝那一扣上，先不受力），后面卷腹直接用。",
+          "新买那根10黄自带把手，提前铺在地上。前平举、侧平举直接拿起来做。",
+          "剩下的手柄、脚环这一练不用，收在手边。"
+        ]},
+      { k:"ex", items:[[1,"宽距高位下拉"],[2,"窄距高位下拉"]], lb:70, st:{pos:"top", ropes:[40,30], tool:"bar", pre:"h1"} },
+      { k:"sw", cost:"只卸杆子，不用解扣",
+        before:[{pos:"top", ropes:[40,30], tool:"bar", pre:"h1"}],
+        after:[{pos:"top", ropes:[40], tool:"h1"}],
+        how:["把杆子从40蓝、30红上卸下来，30红连着杆子一起放一边","手柄练前就扣在40蓝同一个扣上，已经在绳上了，直接拿起来做，不用重新装扣"] },
+      { k:"ex", items:[[3,"卷腹下拉"],[4,"对侧提膝卷腹"]], lb:40, st:{pos:"top", ropes:[40], tool:"h1"}, note:"手柄并在胸前握。" },
+      { k:"sw", cost:"只挪挂点，不用开门",
+        before:[{pos:"top", ropes:[40], tool:"h1"}],
+        after:[{pos:"bottom", ropes:[40], tool:"h1"}],
+        how:["40蓝连手柄从1号挂点取下，扣到5号挂点，门不用动，锚带不拆"] },
+      { k:"ex", items:[[5,"颈前深蹲"],[6,"单腿硬拉"]], lb:40, st:{pos:"bottom", ropes:[40], tool:"h1"} },
+      { k:"ex", items:[[7,"站立前平举"],[8,"站立侧平举"]], lb:10, st:{pos:"floor", ropes:[10], tool:"h2"}, note:"用练前就铺在地上的新买10黄，自带把手，两手各握一个。" }
+    ]},
+    { p:2, muscle:"背 · 胸 · 臀 · 腹", summary:"切换2次：挪1次挂点、卸1次手柄，全程不用解扣", blocks:[
+      { k:"prep", st:[
+          {pos:"sideLow", ropes:[20,30], tool:"h2"},
+          {pos:"bottom", ropes:[10], tool:"h2", pre:"s1"},
+          {pos:"bottom", ropes:[25], tool:"s2"},
+          {pos:"floor", ropes:[10], tool:"h2"}
+        ],
+        notes:[
+          "门锚带用两个挂点：4号挂20绿＋30红（扣两个手柄）；5号挂原来那根10黄（扣两个手柄）和25紫（扣两个脚环）。",
+          "5号的10黄上，同一个绳扣再预挂1个脚环，先不受力，后踢腿时直接套脚。",
+          "新买那根10黄自带把手，放地上踩着用。这一练中途一次扣都不用解。"
+        ]},
+      { k:"ex", items:[[1,"俯身飞鸟"]], lb:10, st:{pos:"floor", ropes:[10], tool:"h2"}, note:"用新买那根10黄。" },
+      { k:"ex", items:[[2,"坐姿划船"]], lb:50, st:{pos:"sideLow", ropes:[20,30], tool:"h2"} },
+      { k:"sw", cost:"只挪挂点，不用开门",
+        before:[{pos:"sideLow", ropes:[20,30], tool:"h2"}],
+        after:[{pos:"sideMid", ropes:[20,30], tool:"h2"}],
+        how:["20绿＋30红连手柄从4号挂点取下，扣到3号挂点，门不用动"] },
+      { k:"ex", items:[[3,"水平夹胸"]], lb:50, st:{pos:"sideMid", ropes:[20,30], tool:"h2"} },
+      { k:"ex", items:[[4,"站立直臂上抬"]], lb:10, st:{pos:"bottom", ropes:[10], tool:"h2", pre:"s1"}, note:"用练前挂在5号的那根10黄，直接做，不用换。图里虚线框的脚环就是预挂在同一个扣上的，下一个动作直接套脚。" },
+      { k:"sw", cost:"只卸手柄，不用解扣",
+        before:[{pos:"bottom", ropes:[10], tool:"h2", pre:"s1"}],
+        after:[{pos:"bottom", ropes:[10], tool:"s1"}],
+        how:["10黄上的两个手柄卸下来放一边","脚环练前就扣在同一个扣上，已经在绳上了，套上脚直接做"] },
+      { k:"ex", items:[[5,"俯身后踢腿"],[6,"站立侧上抬"]], lb:10, st:{pos:"bottom", ropes:[10], tool:"s1"}, note:"一条腿戴脚环，左右换腿。" },
+      { k:"ex", items:[[7,"俯卧腿弯举"],[8,"V字卷腹"]], lb:25, st:{pos:"bottom", ropes:[25], tool:"s2"}, note:"换成练前就挂好的25紫，两个脚环都已在绳上，两只脚都戴。比视频20磅重5磅。" }
+    ]},
+    { p:3, muscle:"背 · 手臂 · 肩 · 臀", summary:"三根绳和手环开练前扣好。前三个动作用同一根杆，依次踩40、10、20磅。", blocks:[
+      { k:"prep", st:[
+          {pos:"floor", ropes:[10,20,40], tool:"bar", pre:"h2"},
+          {pos:"free", ropes:[10], tool:"loop"}
+        ],
+        notes:[
+          "把自带把手的10磅黄绳、20磅绿绳和40磅蓝绳一起扣到杆上。黄绳自带的把手留在绳上。",
+          "两个手环（手柄）也一起扣好：在杆子两端，各扣在20绿的同一个绳扣上。前三个动作握杆，坐姿举肩时再握手环。",
+          "另一根10黄两头扣成环，放在手边，留给最后两个髋外展动作。"
+        ]},
+      { k:"ex", items:[[1,"推拉杆俯身划船"]], lb:40, st:{pos:"floor", ropes:[off(10,"不踩"),off(20,"不踩"),40], tool:"bar", pre:"h2"}, note:"双手握杆，只踩40蓝。10黄和20绿留在杆上，保持松弛。" },
+      { k:"ex", items:[[2,"推拉杆弯举"]], lb:10, st:{pos:"floor", ropes:[10,off(20,"不踩"),off(40,"不踩")], tool:"bar", pre:"h2"}, note:"继续握杆，换踩杆上的10黄做弯举。20绿和40蓝放松，手环仍挂着。" },
+      { k:"ex", items:[[3,"站立提拉"]], lb:20, st:{pos:"floor", ropes:[off(10,"不踩"),20,off(40,"不踩")], tool:"bar", pre:"h2"}, note:"继续握杆，换踩20绿。10黄和40蓝留在杆上，不受力。" },
+      { k:"sw", cost:"只卸20绿，手环留在绳上",
+        before:[{pos:"floor", ropes:[off(10,"不踩"),20,off(40,"不踩")], tool:"bar", pre:"h2"}],
+        after:[{pos:"seat", ropes:[20], tool:"h2"}],
+        how:["松开脚，把20绿两端从杆上卸下，两个手环留在20绿上。10黄和40蓝随杆放到一边。","坐下压住20绿中段，双手各握一个预挂好的手环。"] },
+      { k:"ex", items:[[4,"坐姿举肩"]], lb:20, st:{pos:"seat", ropes:[20], tool:"h2"}, note:"坐在20绿中段，双手握手环做举肩。" },
+      { k:"ex", items:[[5,"直立髋外展"],[6,"前倾髋外展"]], lb:10, st:{pos:"free", ropes:[10], tool:"loop"}, note:"拿起练前单独扣好的10黄绳环，套在两腿上。" }
+    ]}
+  ];
+
+  function block(b, swapNo){
+    if (b.k === "prep")
+      return '<div class="blk"><h3>练前一次挂满</h3>' + b.st.map(station).join("") +
+        b.notes.map(function(n){ return '<p class="exnote">' + n + '</p>'; }).join("") + '</div>';
+    if (b.k === "ex")
+      return '<div class="blk"><div class="exh">' + b.items.map(function(it, i){
+          return '<div class="exn"><b>' + it[0] + '</b>' + it[1] + (i === 0 ? '<span class="lbs">' + b.lb + '磅</span>' : '') + '</div>';
+        }).join("") + '</div>' + station(b.st) + (b.note ? '<p class="exnote">' + b.note + '</p>' : '') + '</div>';
+    return '<div class="swap"><div class="swh">换' + "①②③④⑤"[swapNo] + '<span class="cost">' + b.cost + '</span></div>' +
+      '<small>换之前</small>' + b.before.map(station).join("") + '<div class="down">↓</div><small>换之后</small>' + b.after.map(station).join("") +
+      '<ul>' + b.how.map(function(h){ return '<li>' + h + '</li>'; }).join("") + '</ul></div>';
+  }
+
+  document.getElementById("flow").innerHTML = PRACTICES.map(function(pr){
+    var k = 0;
+    return '<details id="practice-' + pr.p + '"' + (pr.open ? " open" : "") + '><summary>第' + pr.p + '练 · ' + pr.muscle + '<small>' + pr.summary + '</small></summary>' +
+      '<div class="pbody">' + pr.blocks.map(function(b){ return block(b, b.k === "sw" ? k++ : 0); }).join("") + '</div></details>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

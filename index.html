@@ -1,0 +1,3351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BandFlow 弹力绳装备表 — 开练前一次挂满 · 全程不解扣</title>
+  <meta name="description" content="弹力绳健身装备与预挂流程叙事动效 — 完整保留镜头运动、3D 牌叠展开、聚光流光与单一主时间轴可播放 HTML。" />
+  <meta property="og:title" content="BandFlow 弹力绳装备表" />
+  <meta property="og:description" content="开练前一次挂满，中途只卸杆子、换脚踩、挪挂点，全程不解扣。" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F6F3EE;
+      --bg-paper-warm: #FDFBF7;
+      --surface: #FFFFFF;
+      --surface-soft: #F9F6F2;
+      --ink: #221D1A;
+      --ink-2: #5D554F;
+      --ink-3: #8D837B;
+      --accent: #D0621F;
+      --accent-bright: #E26E28;
+      --accent-soft: #FBE9DD;
+      --accent-tint: rgba(208, 98, 31, 0.14);
+      --ok: #3D8B5A;
+      --ok-soft: #E3F1E8;
+      --amber-soft: #FBF0D9;
+      --amber-ink: #A36818;
+      --r10: #E8C01E;
+      --r10-ink: #3A2F00;
+      --r20: #3AA35A;
+      --r25: #8A4FC6;
+      --r30: #D23B3B;
+      --r40: #2F6FD6;
+      --dark-panel: #1C1917;
+      --dark-panel-inner: #262220;
+      --border: rgba(34, 29, 26, 0.08);
+      --shadow-card: 0 22px 54px -14px rgba(34, 26, 20, 0.11), 0 4px 16px -2px rgba(34, 26, 20, 0.05);
+      --shadow-elevated: 0 32px 72px -18px rgba(26, 20, 16, 0.18), 0 8px 24px -4px rgba(26, 20, 16, 0.08);
+      --font-sans: "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141211;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141211;
+      overflow: hidden;
+    }
+
+    .stage-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      margin-left: -960px;
+      margin-top: -540px;
+      flex-shrink: 0;
+      transform-origin: center center;
+      overflow: hidden;
+      background: var(--bg-paper);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+    }
+
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 74% 68% at 50% 48%, #FDFBF8 0%, #F6F3EE 62%, #EFEAE2 100%);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    /* Color-coded Resistance Band Pills */
+    .band-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .b10 { background: var(--r10); color: var(--r10-ink); }
+    .b20 { background: var(--r20); color: #fff; }
+    .b25 { background: var(--r25); color: #fff; }
+    .b30 { background: var(--r30); color: #fff; }
+    .b40 { background: var(--r40); color: #fff; }
+    .b-pre { background: transparent; color: var(--accent); border: 1.5px dashed var(--accent); }
+
+    /* Reusable Floating Navbar */
+    .pill-nav {
+      width: 1180px;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(34, 29, 26, 0.07);
+      border-radius: 999px;
+      box-shadow: 0 12px 34px -10px rgba(34, 26, 20, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 0 26px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 15px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-lang {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 29, 26, 0.12);
+      color: var(--ink);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .nav-login {
+      color: var(--ink-2);
+      font-weight: 500;
+      padding: 0 6px;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px -8px rgba(208, 98, 31, 0.45);
+    }
+
+    .dot-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      color: #6E655D;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .dot-caption::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       SHOT 1: BRAND OPENING (0.00s - 2.80s)
+       ============================================================ */
+    #s1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s1-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .s1-arc-wrap {
+      position: absolute;
+      top: -68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 62px;
+      will-change: transform, opacity;
+    }
+
+    .s1-wordmark {
+      font-size: 134px;
+      font-weight: 800;
+      letter-spacing: -0.048em;
+      color: #1D1815;
+      line-height: 1.04;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .wm-char {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .s1-dashes {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      margin-left: 148px;
+      height: 3px;
+      will-change: opacity;
+    }
+
+    .s1-dashes span {
+      width: 24px;
+      height: 2.5px;
+      background: rgba(208, 98, 31, 0.62);
+      border-radius: 2px;
+    }
+
+    .s1-sub {
+      font-size: 28px;
+      font-weight: 400;
+      color: #7D746C;
+      letter-spacing: 0.14em;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .s1-cursor {
+      display: inline-block;
+      width: 14px;
+      height: 28px;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+      border-radius: 1px;
+    }
+
+    /* ============================================================
+       SHOT 2: HERO PAGE -> 3D SPOTLIGHT LOCK + PERIMETER LASER
+       ============================================================ */
+    #s2 {
+      background: #E6E0D7;
+      perspective: 1700px;
+    }
+
+    .s2-camera {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 960px 540px;
+      will-change: transform;
+    }
+
+    .s2-page {
+      position: absolute;
+      left: 210px;
+      top: 112px;
+      width: 1500px;
+      height: 1160px;
+      background: radial-gradient(ellipse 80% 58% at 50% 34%, #FCFBF8 0%, #F5F1EA 68%, #EEE8DF 100%);
+      border-radius: 4px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+
+    .s2-nav-wrap {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .s2-hero-copy {
+      position: absolute;
+      top: 162px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .s2-eyebrow {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .s2-h1 {
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #221D1A;
+    }
+
+    .s2-desc {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #7D736B;
+      max-width: 620px;
+    }
+
+    .s2-cta-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .s2-cta-primary {
+      padding: 13px 28px;
+      font-size: 15px;
+    }
+
+    .s2-cta-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .s2-cta-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #968C84;
+    }
+
+    .s2-cards-stage {
+      position: absolute;
+      top: 562px;
+      left: 0;
+      right: 0;
+      height: 360px;
+      transform-style: preserve-3d;
+    }
+
+    .s2-dashed-bridge {
+      position: absolute;
+      top: 102px;
+      left: 440px;
+      width: 580px;
+      height: 4px;
+      border-top: 2px dashed rgba(208, 98, 31, 0.38);
+    }
+
+    .hero-card-origin {
+      position: absolute;
+      left: 384px;
+      top: 134px;
+      width: 230px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px -10px rgba(34, 26, 20, 0.09);
+    }
+
+    .hero-card-origin .k {
+      font-size: 11px;
+      color: #968C84;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-origin .v {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #352E2A;
+      font-weight: 500;
+    }
+
+    .hero-card-polished {
+      position: absolute;
+      left: 936px;
+      top: 10px;
+      width: 186px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px -10px rgba(34, 26, 20, 0.08);
+    }
+
+    .hero-card-polished .k {
+      font-size: 11px;
+      color: #968C84;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-polished .v {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2A2420;
+    }
+
+    .hero-card-ghost {
+      position: absolute;
+      left: 508px;
+      top: 90px;
+      width: 406px;
+      height: 206px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(208, 98, 31, 0.36);
+      background: rgba(255, 252, 248, 0.45);
+      transform: translateZ(-26px);
+    }
+
+    .hero-card-rev {
+      position: absolute;
+      left: 542px;
+      top: 72px;
+      width: 416px;
+      height: 212px;
+      padding: 24px 28px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(208, 98, 31, 0.25);
+      border-radius: 22px;
+      box-shadow: 0 24px 58px -14px rgba(28, 22, 18, 0.16), 0 4px 16px -4px rgba(28, 22, 18, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+    }
+
+    .rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rev-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5D554F;
+    }
+
+    .rev-mode-pill {
+      background: #221D1A;
+      color: #F6F3EE;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rev-sentence {
+      font-size: 19px;
+      line-height: 1.48;
+      font-weight: 700;
+      color: #1D1815;
+      letter-spacing: -0.015em;
+    }
+
+    .rev-bottom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rev-hint-label {
+      font-size: 12px;
+      color: #8D837B;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .rev-laser-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .s2-footer-caption {
+      position: absolute;
+      top: 904px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .s2-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: opacity, background;
+    }
+
+    .cream-wash {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-paper);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* ============================================================
+       KINETIC TITLE CARDS (SHOTS 3, 6, 8, 10)
+       ============================================================ */
+    .title-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse 68% 62% at 50% 50%, #FDFBF7 0%, #F6F3EE 65%, #EFEAE2 100%);
+    }
+
+    .title-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .t-line {
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: #1D1815;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .t-seg {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .t-underline {
+      margin-top: 22px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--accent);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .s6-stage-row {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      color: #786E66;
+      letter-spacing: 0.04em;
+    }
+
+    .s6-odo-window {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      overflow: hidden;
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      width: 34px;
+    }
+
+    .s6-odo-track {
+      display: flex;
+      flex-direction: column;
+      line-height: 30px;
+      will-change: transform;
+    }
+
+    /* ============================================================
+       SHOT 4: 3D STACKED DECK -> 4-STEP FAN-OUT -> CARD 03 LOCK
+       ============================================================ */
+    #s4 {
+      background: var(--bg-paper);
+      perspective: 1550px;
+    }
+
+    .s4-dark-backdrop {
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(ellipse 46% 42% at 50% 50%, rgba(232, 175, 130, 0.16) 0%, rgba(35, 30, 28, 0) 64%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 2px, transparent 2px, transparent 10px),
+        linear-gradient(160deg, #272220 0%, #1F1B19 50%, #171412 100%);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .s4-camera {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 960px 540px;
+      will-change: transform;
+    }
+
+    .s4-plane {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1220px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .s4-light-surface {
+      position: absolute;
+      inset: -140px -140px 140px -140px;
+      background: radial-gradient(ellipse 75% 65% at 50% 42%, #FCFBF8 0%, #F6F3EE 70%);
+      will-change: opacity;
+    }
+
+    .s4-header {
+      position: absolute;
+      top: 146px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      will-change: opacity, transform;
+    }
+
+    .s4-title {
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #221D1A;
+    }
+
+    .s4-subtitle {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #8A8078;
+    }
+
+    .s4-connector-svg {
+      position: absolute;
+      left: 0;
+      top: 380px;
+      width: 1920px;
+      height: 360px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .s4-cards-origin {
+      position: absolute;
+      left: 960px;
+      top: 560px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .step-card {
+      position: absolute;
+      left: -172px;
+      top: -112px;
+      width: 344px;
+      height: 224px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 1.5px solid rgba(34, 29, 26, 0.06);
+      box-shadow: 0 22px 48px -12px rgba(28, 22, 18, 0.12), 0 6px 16px -4px rgba(28, 22, 18, 0.06);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform, box-shadow, border-color;
+      backface-visibility: hidden;
+    }
+
+    .step-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .step-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card-body h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #221D1A;
+      margin-bottom: 8px;
+    }
+
+    .step-card-body p {
+      font-size: 15px;
+      color: #887E76;
+      font-weight: 400;
+    }
+
+    .card03-ripple {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 90px;
+      height: 90px;
+      margin-left: -45px;
+      margin-top: -45px;
+      border-radius: 50%;
+      border: 2px solid rgba(208, 98, 31, 0.48);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .s4-bottom-info {
+      position: absolute;
+      top: 792px;
+      left: 215px;
+      right: 215px;
+      border-top: 1px solid rgba(34, 29, 26, 0.08);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      will-change: opacity, transform;
+    }
+
+    .s4-info-col {
+      width: 46%;
+    }
+
+    .s4-info-col h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #221D1A;
+      margin-bottom: 8px;
+    }
+
+    .s4-info-col p {
+      font-size: 15px;
+      color: #887E76;
+    }
+
+    .s4-dark-footer {
+      position: absolute;
+      top: 968px;
+      left: -140px;
+      right: -140px;
+      height: 360px;
+      background: #1A1715;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      will-change: opacity;
+    }
+
+    .s4-dark-footer .dot-caption {
+      color: #968C84;
+      font-size: 20px;
+    }
+
+    .s4-dark-footer-peek {
+      margin-top: 26px;
+      width: 1480px;
+      font-size: 68px;
+      font-weight: 800;
+      color: #F4F0EA;
+      letter-spacing: -0.025em;
+      opacity: 0.92;
+    }
+
+    /* ============================================================
+       SHOT 5: TWO-STAGE ZERO-UNCLIP SWAP (15.38s - 18.92s)
+       ============================================================ */
+    #s5 {
+      background: radial-gradient(ellipse 75% 65% at 52% 48%, #FCFBF8 0%, #F6F3EE 70%);
+    }
+
+    .s5-camera {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .s5-top-peek {
+      position: absolute;
+      top: -120px;
+      left: 690px;
+      opacity: 0.42;
+      transform: scale(0.85);
+    }
+
+    .s5-grid {
+      position: absolute;
+      top: 76px;
+      left: 84px;
+      right: 110px;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .s5-left h2 {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #221D1A;
+    }
+
+    .s5-left .lead {
+      margin-top: 26px;
+      font-size: 19px;
+      line-height: 1.65;
+      color: #827870;
+    }
+
+    .s5-steps {
+      margin-top: 76px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s5-step-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(34, 29, 26, 0.08);
+      font-size: 21px;
+      font-weight: 600;
+      color: #221D1A;
+    }
+
+    .s5-step-row .n {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      width: 26px;
+    }
+
+    .s5-right {
+      position: relative;
+      height: 820px;
+    }
+
+    .stage-card {
+      position: absolute;
+      background: #FFFFFF;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      border-radius: 26px;
+      box-shadow: 0 26px 64px -16px rgba(28, 22, 18, 0.13), 0 6px 18px -4px rgba(28, 22, 18, 0.06);
+      padding: 36px 40px;
+      will-change: transform, opacity;
+    }
+
+    .stage-card-1 {
+      top: 0;
+      left: 10px;
+      width: 650px;
+    }
+
+    .stage-card-2 {
+      top: 396px;
+      left: 348px;
+      width: 564px;
+    }
+
+    .sc-eyebrow {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .sc-sentence {
+      font-size: 24px;
+      font-weight: 700;
+      color: #221D1A;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+
+    .sc-tags {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sc-sub-prompt {
+      margin-top: 26px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .sc-input-box {
+      margin-top: 14px;
+      background: #F4F0EA;
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 17px;
+      color: #4D453F;
+      font-weight: 500;
+    }
+
+    .sc-ref-label {
+      font-size: 14px;
+      color: #968C84;
+      margin-bottom: 10px;
+    }
+
+    .sc-divider {
+      height: 1px;
+      background: rgba(34, 29, 26, 0.08);
+      margin: 22px 0;
+    }
+
+    .sc-note-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sc-ok-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sc-note-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .sc-note-desc {
+      margin-top: 10px;
+      margin-left: 96px;
+      font-size: 14px;
+      color: #8A8078;
+    }
+
+    .s5-bottom-caption {
+      position: absolute;
+      top: 978px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    /* ============================================================
+       SHOT 7: 3-DAY SCHEDULE + DARK BAND PROFILE + COUNTER 0->8->16->22
+       ============================================================ */
+    #s7 {
+      background: radial-gradient(ellipse 75% 65% at 52% 48%, #FCFBF8 0%, #F6F3EE 70%);
+    }
+
+    .s7-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+      will-change: transform;
+    }
+
+    .s7-top-dark-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: #1A1715;
+    }
+
+    .s7-kpi-float {
+      position: absolute;
+      top: 66px;
+      right: 92px;
+      text-align: right;
+      will-change: opacity, transform;
+    }
+
+    .s7-kpi-label {
+      font-size: 24px;
+      color: #887E76;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .s7-kpi-num {
+      font-size: 98px;
+      font-weight: 400;
+      line-height: 1.0;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .s7-kpi-sub {
+      margin-top: 8px;
+      font-size: 20px;
+      color: #968C84;
+    }
+
+    .s7-left {
+      position: absolute;
+      top: 256px;
+      left: 132px;
+      width: 448px;
+    }
+
+    .s7-left h2 {
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: #221D1A;
+    }
+
+    .s7-left p {
+      margin-top: 26px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #887E76;
+    }
+
+    .s7-board {
+      position: absolute;
+      top: 184px;
+      left: 666px;
+      width: 936px;
+      height: 640px;
+      background: #FFFFFF;
+      border-radius: 30px;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      box-shadow: 0 32px 72px -18px rgba(26, 20, 16, 0.14), 0 6px 18px -4px rgba(26, 20, 16, 0.05);
+      padding: 32px 34px;
+      display: grid;
+      grid-template-columns: 1fr 314px;
+      gap: 28px;
+    }
+
+    .s7-hist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .s7-hist-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .s7-export-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #F4F0EA;
+      font-size: 14px;
+      font-weight: 600;
+      color: #3D3631;
+    }
+
+    .s7-date-label {
+      font-size: 15px;
+      color: #968C84;
+      margin-bottom: 16px;
+    }
+
+    .s7-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .s7-row {
+      background: #F6F3EE;
+      border-radius: 16px;
+      padding: 19px 22px;
+      will-change: transform, opacity;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .s7-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .s7-row-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .s7-row-time {
+      font-size: 13px;
+      color: #8D837B;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .s7-row-mode {
+      font-size: 13px;
+      color: #8D837B;
+      margin-bottom: 10px;
+    }
+
+    .s7-row-tags {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .s7-row-highlight-bar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 248px;
+      height: 24px;
+      background: rgba(208, 98, 31, 0.14);
+      border-right: 2px solid var(--accent);
+      padding-left: 8px;
+      border-radius: 4px 0 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      transform-origin: left center;
+    }
+
+    .s7-dark-panel {
+      background: var(--dark-panel);
+      border-radius: 22px;
+      padding: 26px 24px;
+      color: #F6F3EE;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dp-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .dp-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #968C84;
+    }
+
+    .dp-donut-wrap {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dp-donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .dp-donut-num {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dp-donut-unit {
+      font-size: 11px;
+      color: #968C84;
+      margin-top: 4px;
+    }
+
+    .dp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dp-bar-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #C2B9B1;
+    }
+
+    .dp-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .dp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .dp-tip-box {
+      margin-top: 18px;
+      background: var(--dark-panel-inner);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .dp-tip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #EAE4DD;
+      margin-bottom: 8px;
+    }
+
+    .dp-tip-body {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #968C84;
+    }
+
+    .s7-bottom-caption {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    /* ============================================================
+       SHOT 9: PRACTICE 3 LIVE STEPPING WORKBENCH + 3-PRACTICE CASCADE
+       ============================================================ */
+    #s9 {
+      background: radial-gradient(ellipse 75% 65% at 50% 48%, #FCFBF8 0%, #F6F3EE 70%);
+    }
+
+    .s9-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+      will-change: transform;
+    }
+
+    .s9-top-bar {
+      position: absolute;
+      top: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .s9-top-right-tag {
+      position: absolute;
+      top: 52px;
+      right: 88px;
+      font-size: 24px;
+      color: #7D736B;
+      letter-spacing: 0.04em;
+    }
+
+    .s9-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .s9-cta-btn {
+      padding: 20px 44px;
+      font-size: 24px;
+    }
+
+    .s9-cta-link {
+      font-size: 23px;
+      font-weight: 600;
+      color: #221D1A;
+    }
+
+    .s9-cta-note {
+      margin-top: 26px;
+      font-size: 21px;
+      color: #968C84;
+    }
+
+    .s9-stage {
+      position: absolute;
+      top: 236px;
+      left: 0;
+      right: 0;
+      height: 580px;
+    }
+
+    .s9-dashed {
+      position: absolute;
+      top: 176px;
+      left: 448px;
+      width: 1120px;
+      border-top: 3px dashed rgba(208, 98, 31, 0.36);
+    }
+
+    .s9-origin-card {
+      position: absolute;
+      left: 310px;
+      top: 232px;
+      width: 400px;
+      padding: 36px 38px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      box-shadow: var(--shadow-card);
+    }
+
+    .s9-origin-card .k {
+      font-size: 18px;
+      color: #968C84;
+      margin-bottom: 16px;
+    }
+
+    .s9-origin-card .v {
+      font-size: 23px;
+      line-height: 1.55;
+      color: #2A2420;
+      font-weight: 600;
+    }
+
+    .s9-polished-card {
+      position: absolute;
+      left: 1388px;
+      top: 10px;
+      width: 344px;
+      padding: 32px 34px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      box-shadow: var(--shadow-card);
+    }
+
+    .s9-polished-card .k {
+      font-size: 17px;
+      color: #968C84;
+      margin-bottom: 14px;
+    }
+
+    .s9-polished-card .v {
+      font-size: 25px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .s9-rev-card {
+      position: absolute;
+      left: 618px;
+      top: 134px;
+      width: 816px;
+      height: 346px;
+      padding: 40px 46px;
+      background: #FFFFFF;
+      border-radius: 30px;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s9-rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s9-rev-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: #4D453F;
+    }
+
+    .s9-mode-pill {
+      background: #221D1A;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 999px;
+    }
+
+    .s9-typing-area {
+      font-size: 29px;
+      line-height: 1.56;
+      font-weight: 700;
+      color: #1D1815;
+      min-height: 102px;
+      letter-spacing: -0.01em;
+    }
+
+    .s9-caret {
+      display: inline-block;
+      width: 3px;
+      height: 32px;
+      background: var(--accent);
+      vertical-align: -5px;
+      margin-left: 3px;
+      border-radius: 2px;
+    }
+
+    .s9-rev-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .s9-hint-txt {
+      font-size: 19px;
+      color: #8D837B;
+      margin-left: 8px;
+    }
+
+    .s9-strip {
+      position: absolute;
+      left: 1260px;
+      width: 526px;
+      padding: 20px 26px;
+      background: #FAF7F2;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      border-radius: 18px;
+      box-shadow: 0 18px 42px -12px rgba(26, 20, 16, 0.14);
+      will-change: transform, opacity;
+    }
+
+    .s9-strip-1 { top: 54px; }
+    .s9-strip-2 { top: 206px; }
+    .s9-strip-3 { top: 356px; }
+
+    .s9-strip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .s9-strip-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #221D1A;
+    }
+
+    .s9-strip-time {
+      font-size: 13px;
+      color: #8D837B;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .s9-strip-sub {
+      font-size: 13px;
+      color: #8D837B;
+      margin-bottom: 8px;
+    }
+
+    .s9-strip-tag {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .s9-bottom-caption {
+      position: absolute;
+      bottom: 68px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    /* ============================================================
+       SHOT 11: FINALE — DOF BLUR + 8 FLOATING 3D CARDS + BANDFLOW
+       ============================================================ */
+    #s11 {
+      background: var(--bg-paper);
+      perspective: 1600px;
+    }
+
+    .s11-bg-blur-layer {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+      will-change: filter, opacity, transform;
+      pointer-events: none;
+    }
+
+    .s11-bg-hero-copy {
+      position: absolute;
+      top: 148px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .s11-bg-hero-copy h2 {
+      font-size: 118px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #221D1A;
+    }
+
+    .s11-bg-cta {
+      margin: 34px auto 0;
+      width: 240px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.72;
+    }
+
+    .s11-bg-nav-ghost {
+      position: absolute;
+      top: 32px;
+      right: 356px;
+      width: 110px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.75;
+    }
+
+    .s11-crisp-nav {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      transform-origin: center top;
+      z-index: 8;
+      will-change: opacity, transform;
+    }
+
+    .float-card {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid rgba(34, 29, 26, 0.06);
+      box-shadow: 0 22px 52px -14px rgba(26, 20, 16, 0.14), 0 4px 14px -3px rgba(26, 20, 16, 0.06);
+      will-change: transform, opacity;
+      z-index: 10;
+    }
+
+    .float-glow {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(208, 98, 31, 0.30) 0%, rgba(208, 98, 31, 0) 70%);
+      pointer-events: none;
+      z-index: 9;
+      will-change: opacity, transform;
+    }
+
+    .s11-center-lockup {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .s11-wordmark {
+      font-size: 138px;
+      font-weight: 800;
+      letter-spacing: -0.048em;
+      color: #1A1512;
+      line-height: 1.02;
+      display: flex;
+    }
+
+    .s11-underline {
+      margin-top: 34px;
+      width: 244px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--accent);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .s11-tagline {
+      margin-top: 30px;
+      font-size: 32px;
+      font-weight: 400;
+      color: #6E655D;
+      letter-spacing: 0.12em;
+      will-change: transform, opacity;
+    }
+
+    /* ============================================================
+       MINIMAL CINEMA TRANSPORT HUD (OUTSIDE VIRTUAL CAMERA)
+       ============================================================ */
+    .hud {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(26, 23, 21, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F0EA;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .hud.idle {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+      pointer-events: none;
+    }
+
+    .hud-btn {
+      background: transparent;
+      border: none;
+      color: #F4F0EA;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .hud-btn.accent { background: var(--accent); color: #fff; }
+    .hud-btn.accent:hover { background: var(--accent-bright); }
+
+    .hud-scrubber {
+      position: relative;
+      width: min(44vw, 440px);
+      height: 24px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hud-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: visible;
+    }
+
+    .hud-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+    }
+
+    .hud-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(208, 98, 31, 0.45);
+      transform: translate(-50%, -50%);
+    }
+
+    .hud-tick {
+      position: absolute;
+      top: -3px;
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+
+    .hud-time {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(244, 240, 234, 0.85);
+      min-width: 96px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .hud-shot-label {
+      font-size: 11px;
+      color: rgba(244, 240, 234, 0.68);
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      min-width: 92px;
+    }
+
+    .audio-unlock-badge {
+      position: fixed;
+      top: 20px;
+      right: 22px;
+      z-index: 999;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(26, 23, 21, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F4F0EA;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .audio-unlock-badge.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage-wrapper" id="stage">
+      <div class="stage-bg"></div>
+
+      <!-- ========================================================
+           SHOT 1: BRAND OPENING (0.00s - 2.80s)
+           ======================================================== -->
+      <section class="scene" id="s1">
+        <div class="s1-group" id="s1-group">
+          <div class="s1-arc-wrap" id="s1-arc">
+            <svg viewBox="0 0 118 62" width="118" height="62" fill="none">
+              <path id="s1-arc-top" d="M 16 38 Q 59 4 102 38" stroke="#26211D" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="110" stroke-dashoffset="110" />
+              <path id="s1-arc-bot" d="M 27 48 Q 59 20 91 48" stroke="#D0621F" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="86" stroke-dashoffset="86" />
+            </svg>
+          </div>
+          <div class="s1-wordmark" id="s1-wordmark"></div>
+          <div class="s1-dashes" id="s1-dashes">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="s1-sub">
+            <span id="s1-sub-text"></span><span class="s1-cursor" id="s1-cursor"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 2: HERO OVERVIEW -> 3D SPOTLIGHT LOCK ON PRACTICE 1 SETUP
+           ======================================================== -->
+      <section class="scene" id="s2">
+        <div class="s2-camera" id="s2-camera">
+          <div class="s2-page">
+            <!-- Floating Pill Navbar -->
+            <div class="s2-nav-wrap">
+              <div class="pill-nav">
+                <div class="nav-brand">
+                  <svg viewBox="0 0 36 22" width="30" height="19" fill="none">
+                    <path d="M 3 15 Q 18 1 33 15" stroke="#26211D" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M 8 19 Q 18 9 28 19" stroke="#D0621F" stroke-width="2.4" stroke-linecap="round" />
+                  </svg>
+                  <span>BandFlow</span>
+                </div>
+                <div class="nav-links">
+                  <span>预挂原则</span>
+                  <span>装备清单</span>
+                  <span>三练排期</span>
+                  <span>装法图解</span>
+                </div>
+                <div class="nav-right">
+                  <div class="nav-lang">
+                    <span>第 1 练</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="#5D554F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="nav-login">三/五/日</span>
+                  <span class="btn-accent" style="padding: 10px 22px; font-size: 14px;">看装法</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Copy -->
+            <div class="s2-hero-copy">
+              <div class="s2-eyebrow">弹力绳装备表 · 预挂版指南</div>
+              <h1 class="s2-h1">练前一次挂满，<br />中途绝不解扣。</h1>
+              <p class="s2-desc">5 挂点门锚带配合同扣预挂，练前把绳子和配件一次装好。中途只卸杆子、换脚踩、挪挂点，把专注留给训练。</p>
+              <div class="s2-cta-row">
+                <span class="btn-accent s2-cta-primary">查看今日装法</span>
+                <span class="s2-cta-link">了解预挂原则 →</span>
+              </div>
+              <div class="s2-cta-note">周三 · 周五早 6:15 · 周日晚三练轮转</div>
+            </div>
+
+            <!-- 3-Card Showcase Cluster -->
+            <div class="s2-cards-stage">
+              <div class="s2-dashed-bridge"></div>
+
+              <div class="hero-card-origin">
+                <div class="k">你的装备</div>
+                <div class="v">5挂点门锚带 ×1 · 杆子 ×1<br />10黄×2 · 20绿 · 25紫 · 30红 · 40蓝</div>
+              </div>
+
+              <div class="hero-card-polished">
+                <div class="k">切换成本</div>
+                <div class="v">只卸杆子 · 不解扣</div>
+              </div>
+
+              <div class="hero-card-ghost" id="s2-ghost-card"></div>
+
+              <div class="hero-card-rev" id="s2-rev-card">
+                <div class="rev-top">
+                  <span class="rev-label">第 1 练 · 1 号挂点（最高）</span>
+                  <span class="rev-mode-pill">70 磅</span>
+                </div>
+                <div class="rev-sentence">
+                  40蓝 + 30红 一次扣上杆子，<br />
+                  同扣预挂 1 个手柄先不受力。
+                </div>
+                <div class="rev-bottom">
+                  <span class="band-chip b40">40蓝</span>
+                  <span class="band-chip b30">30红</span>
+                  <span class="band-chip b-pre">预挂手柄</span>
+                  <span class="rev-hint-label">宽 / 窄距高位下拉</span>
+                </div>
+
+                <!-- Orbiting Accent Perimeter Laser -->
+                <svg class="rev-laser-svg" viewBox="0 0 424 220" preserveAspectRatio="none">
+                  <defs>
+                    <filter id="laserGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="4.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <rect id="s2-laser-rect" x="4" y="4" width="416" height="212" rx="22" ry="22"
+                    fill="none" stroke="#D0621F" stroke-width="3.4" stroke-linecap="round"
+                    stroke-dasharray="190 1050" stroke-dashoffset="0" filter="url(#laserGlow)" opacity="0" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="s2-footer-caption">
+              <span class="dot-caption" style="font-size: 20px;">练前打开，照着装。中途只卸杆子、换脚踩、挪挂点。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-spotlight" id="s2-spotlight"></div>
+        <div class="cream-wash" id="s2-wash"></div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 3: KINETIC TITLE 1 (7.28s - 9.08s)
+           ======================================================== -->
+      <section class="scene title-scene" id="s3">
+        <div class="title-stack" id="s3-stack">
+          <div class="t-line">
+            <span class="t-seg" id="s3-seg1">练前一次挂满，</span>
+            <span class="t-seg accent-text" id="s3-seg2">中途</span>
+          </div>
+          <div class="t-line" style="margin-top: 2px;">
+            <span class="t-seg" id="s3-seg3">绝不解扣。</span>
+          </div>
+          <div class="t-underline" id="s3-underline" style="width: 148px;"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 4: 3D STACKED DECK -> 4-STEP FAN-OUT -> CARD 03 LOCK
+           ======================================================== -->
+      <section class="scene" id="s4">
+        <div class="s4-dark-backdrop" id="s4-dark-bg"></div>
+
+        <div class="s4-camera" id="s4-camera">
+          <div class="s4-plane" id="s4-plane">
+            <div class="s4-light-surface" id="s4-light-surface"></div>
+
+            <div class="s4-header" id="s4-header">
+              <h2 class="s4-title">从装绳到开练，只走四步。</h2>
+              <p class="s4-subtitle">把切换压缩到极限，每一步都有明确的挂点与配件。</p>
+            </div>
+
+            <svg class="s4-connector-svg" viewBox="0 0 1920 360">
+              <path id="s4-conn-line" d="M 380 148 L 1540 148" stroke="#D0621F" stroke-width="2" stroke-opacity="0.58" fill="none" stroke-dasharray="1160" stroke-dashoffset="1160" />
+            </svg>
+
+            <div class="s4-cards-origin">
+              <div class="step-card" id="s4-card-4" style="z-index: 1;">
+                <div class="step-card-top">
+                  <span class="step-num">04</span>
+                  <span class="step-badge">切换</span>
+                </div>
+                <div class="step-card-body">
+                  <h3>极速切换</h3>
+                  <p>只卸杆、换踩或挪挂点</p>
+                </div>
+              </div>
+
+              <div class="step-card" id="s4-card-3" style="z-index: 2;">
+                <div class="card03-ripple" id="s4-card3-ripple"></div>
+                <div class="step-card-top">
+                  <span class="step-num">03</span>
+                  <span class="step-badge">预挂</span>
+                </div>
+                <div class="step-card-body">
+                  <h3>同扣预挂</h3>
+                  <p>手柄脚环提前扣同扣</p>
+                </div>
+              </div>
+
+              <div class="step-card" id="s4-card-2" style="z-index: 3;">
+                <div class="step-card-top">
+                  <span class="step-num">02</span>
+                  <span class="step-badge">放空</span>
+                </div>
+                <div class="step-card-body">
+                  <h3>放空不受力</h3>
+                  <p>踩哪根，哪根受力</p>
+                </div>
+              </div>
+
+              <div class="step-card" id="s4-card-1" style="z-index: 4;">
+                <div class="step-card-top">
+                  <span class="step-num">01</span>
+                  <span class="step-badge">挂满</span>
+                </div>
+                <div class="step-card-body">
+                  <h3>一次挂满</h3>
+                  <p>练前把绳子全扣好</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="s4-bottom-info" id="s4-bottom-info">
+              <div class="s4-info-col">
+                <h4>门锚带不拆</h4>
+                <p>5 挂点门锚带练前装一次，换高度只挪挂点，不用开关门。</p>
+              </div>
+              <div class="s4-info-col">
+                <h4>防缠脚提醒</h4>
+                <p>放空的绳子收好别缠脚，换脚踩前先看一眼颜色。</p>
+              </div>
+            </div>
+
+            <div class="s4-dark-footer" id="s4-dark-footer">
+              <span class="dot-caption">下一步要用的手柄或脚环，提前扣在同一个绳扣上。</span>
+              <div class="s4-dark-footer-peek">你的训练，零阻力开始。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 5: TWO-STAGE ZERO-UNCLIP SWAP (15.38s - 18.92s)
+           ======================================================== -->
+      <section class="scene" id="s5">
+        <div class="s5-camera" id="s5-camera">
+          <div class="s5-top-peek" id="s5-peek">
+            <div class="hero-card-rev" style="position: relative; left: 0; top: 0;">
+              <div class="rev-sentence" style="font-size: 16px;">40蓝 + 30红 一次扣上杆子，同扣预挂 1 个手柄。</div>
+            </div>
+          </div>
+
+          <div class="s5-grid">
+            <div class="s5-left" id="s5-left">
+              <h2>不是练完再拆<br />扣。<br />而是提前预挂<br />好。</h2>
+              <p class="lead">下一步要用的手柄、脚环提前扣在同一个绳扣上；切换时只卸杆子或手柄，工具已在绳上。</p>
+              <div class="s5-steps">
+                <div class="s5-step-row"><span class="n">01</span><span>同扣预挂配件（先不受力）</span></div>
+                <div class="s5-step-row"><span class="n">02</span><span>只卸杆子或只卸手柄</span></div>
+                <div class="s5-step-row"><span class="n">03</span><span>抓起预挂配件无缝开练</span></div>
+              </div>
+            </div>
+
+            <div class="s5-right">
+              <div class="stage-card stage-card-1" id="s5-card1">
+                <div class="sc-eyebrow">换 ① · 切换前（1 号挂点 · 70 磅）</div>
+                <div class="sc-sentence">宽距高位下拉 · 窄距高位下拉</div>
+                <div class="sc-tags">
+                  <span class="band-chip b40" style="font-size:14px;padding:5px 14px;">40蓝</span>
+                  <span class="band-chip b30" style="font-size:14px;padding:5px 14px;">30红</span>
+                  <span class="band-chip b-pre" style="font-size:14px;padding:4px 14px;">预挂 · 1个手柄</span>
+                </div>
+                <div class="sc-sub-prompt">只卸杆子，不用解扣</div>
+                <div class="sc-input-box">杆子从 40蓝、30红 卸下，30红 连杆放一边，手柄已留在 40蓝 上。</div>
+              </div>
+
+              <div class="stage-card stage-card-2" id="s5-card2">
+                <div class="sc-eyebrow">换 ① · 切换后（1 号挂点 · 40 磅）</div>
+                <div class="sc-ref-label">直接拿起来做</div>
+                <div class="sc-sentence">卷腹下拉 · 对侧提膝卷腹<br />手柄并在胸前握即刻开练。</div>
+                <div class="sc-divider"></div>
+                <div class="sc-note-row">
+                  <span class="sc-ok-pill">零解扣切换</span>
+                  <span class="sc-note-title">随后直接挪到 5 号挂点，门不用动。</span>
+                </div>
+                <div class="sc-note-desc">接颈前深蹲与单腿硬拉，全程 5 挂点门锚带无需拆装。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s5-bottom-caption">
+            <span class="dot-caption">只卸杆子、换脚踩、挪挂点，中途一次扣也不用解。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 6: KINETIC TITLE 2 + ODOMETER 01 -> 02 (18.84s - 20.54s)
+           ======================================================== -->
+      <section class="scene title-scene" id="s6">
+        <div class="title-stack" id="s6-stack">
+          <div class="t-line">
+            <span class="t-seg" id="s6-seg1">先</span>
+            <span class="t-seg accent-text" id="s6-seg2">预挂，</span>
+            <span class="t-seg" id="s6-seg3" style="margin-left: 8px;">再切换。</span>
+          </div>
+          <div class="t-underline" id="s6-underline" style="width: 154px;"></div>
+          <div class="s6-stage-row" id="s6-sub">
+            <span class="s6-odo-window">
+              <span class="s6-odo-track" id="s6-odo-track">
+                <span>01</span>
+                <span>02</span>
+              </span>
+            </span>
+            <span>次极速切换 · 全程零解扣</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 7: 3-DAY SCHEDULE + BAND PROFILE + COUNTER 0->8->16->22
+           ======================================================== -->
+      <section class="scene" id="s7">
+        <div class="s7-camera" id="s7-camera">
+          <div class="s7-top-dark-bar" id="s7-top-bar"></div>
+
+          <div class="s7-kpi-float" id="s7-kpi">
+            <div class="s7-kpi-label">三练动作数</div>
+            <div class="s7-kpi-num" id="s7-kpi-num">0</div>
+            <div class="s7-kpi-sub">个动作 · 周三 / 周五 / 周日轮转</div>
+          </div>
+
+          <div class="s7-left" id="s7-left">
+            <h2>三练轮转，<br />装法排期一<br />览。</h2>
+            <p>周三、周五早上 6:15 开练，周日晚上尽量七点前练完。中间至少隔一天，照着挂点一次挂齐。</p>
+          </div>
+
+          <div class="s7-board" id="s7-board">
+            <div>
+              <div class="s7-hist-head">
+                <span class="s7-hist-title">三练装法排期</span>
+                <span class="s7-export-pill">5 挂点门锚带</span>
+              </div>
+              <div class="s7-date-label">周三 · 周五 · 周日循环</div>
+              <div class="s7-rows">
+                <div class="s7-row" id="s7-row-1">
+                  <div class="s7-row-top">
+                    <span class="s7-row-title">第 1 练 · 背 · 腹 · 臀腿 · 肩</span>
+                    <span class="s7-row-time">周三 6:15</span>
+                  </div>
+                  <div class="s7-row-mode">8 个动作 · 卸 1 次杆子 · 挪 1 次挂点</div>
+                  <div class="s7-row-tags">40蓝 + 30红 (70磅) · 10黄平举</div>
+                </div>
+
+                <div class="s7-row" id="s7-row-2">
+                  <div class="s7-row-top">
+                    <span class="s7-row-title">第 2 练 · 背 · 胸 · 臀 · 腹</span>
+                    <span class="s7-row-time">周五 6:15</span>
+                  </div>
+                  <div class="s7-row-mode">8 个动作 · 挪 1 次挂点 · 卸 1 次手柄</div>
+                  <div class="s7-row-tags">20绿 + 30红 (50磅) · 25紫双脚环 · 10黄</div>
+                </div>
+
+                <div class="s7-row" id="s7-row-3">
+                  <div class="s7-row-top">
+                    <span class="s7-row-title">第 3 练 · 背 · 手臂 · 肩 · 臀</span>
+                    <span class="s7-row-time">周日 晚上</span>
+                  </div>
+                  <div class="s7-row-mode">6 个动作 · 前 3 动作同杆换踩 40 / 10 / 20 磅</div>
+                  <div class="s7-row-highlight-bar" id="s7-row3-sweep">只卸 20绿 · 手环留在绳上</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dark Equipment Load Profile Card -->
+            <div class="s7-dark-panel">
+              <div>
+                <div class="dp-title">弹力绳装备画像</div>
+                <div class="dp-sub">6 根弹力绳 · 总阻 135 磅</div>
+
+                <div class="dp-donut-wrap">
+                  <svg viewBox="0 0 158 158" width="158" height="158">
+                    <circle cx="79" cy="79" r="56" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="14" />
+                    <circle id="s7-donut-arc" cx="79" cy="79" r="56" fill="none" stroke="#D0621F" stroke-width="14"
+                      stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                      transform="rotate(-90 79 79)" />
+                  </svg>
+                  <div class="dp-donut-center">
+                    <div class="dp-donut-num" id="s7-donut-num">22</div>
+                    <div class="dp-donut-unit">循环动作</div>
+                  </div>
+                </div>
+
+                <div class="dp-bars">
+                  <div class="dp-bar-row">
+                    <span>40 蓝绳</span>
+                    <div class="dp-bar-track"><div class="dp-bar-fill" id="s7-bar-1" style="width: 92%; background: #2F6FD6;"></div></div>
+                  </div>
+                  <div class="dp-bar-row">
+                    <span>30 红绳</span>
+                    <div class="dp-bar-track"><div class="dp-bar-fill" id="s7-bar-2" style="width: 72%; background: #D23B3B;"></div></div>
+                  </div>
+                  <div class="dp-bar-row">
+                    <span>25 紫绳</span>
+                    <div class="dp-bar-track"><div class="dp-bar-fill" id="s7-bar-3" style="width: 58%; background: #8A4FC6;"></div></div>
+                  </div>
+                  <div class="dp-bar-row">
+                    <span>20 绿绳</span>
+                    <div class="dp-bar-track"><div class="dp-bar-fill" id="s7-bar-4" style="width: 46%; background: #3AA35A;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dp-tip-box">
+                <div class="dp-tip-title">训练节奏提醒</div>
+                <div class="dp-tip-body">三练轮着做，中间至少隔一天；周日尽量七点前练完。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s7-bottom-caption">
+            <span class="dot-caption">5 挂点门锚带配 6 根彩色弹力绳，练前打开照着装。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 8: KINETIC TITLE 3 (24.10s - 25.78s)
+           ======================================================== -->
+      <section class="scene title-scene" id="s8">
+        <div class="title-stack" id="s8-stack">
+          <div class="t-line">
+            <span class="t-seg" id="s8-seg1">三练循环，</span>
+            <span class="t-seg accent-text" id="s8-seg2" style="position: relative;">
+              照着装
+              <span id="s8-underline" style="position: absolute; left: 0; right: 0; bottom: -10px; height: 4px; background: var(--accent); border-radius: 4px; transform-origin: center center;"></span>
+            </span>
+            <span class="t-seg" id="s8-seg3" style="margin-left: 8px;">就行。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 9: PRACTICE 3 LIVE STEPPING + 3-PRACTICE CASCADE
+           ======================================================== -->
+      <section class="scene" id="s9">
+        <div class="s9-camera" id="s9-camera">
+          <div class="s9-top-right-tag">踩哪根 · 哪根受力</div>
+
+          <div class="s9-top-bar">
+            <div class="s9-cta-row">
+              <span class="btn-accent s9-cta-btn">第 3 练同杆装法</span>
+              <span class="s9-cta-link">查看全部三练 →</span>
+            </div>
+            <div class="s9-cta-note">10黄 + 20绿 + 40蓝 一次扣上推拉杆</div>
+          </div>
+
+          <div class="s9-stage">
+            <div class="s9-dashed"></div>
+
+            <div class="s9-origin-card" id="s9-origin">
+              <div class="k">同杆预挂</div>
+              <div class="v">10黄、20绿、40蓝 扣同杆，<br />2 个手环提前扣在 20绿 两端。</div>
+            </div>
+
+            <div class="s9-polished-card" id="s9-polished">
+              <div class="k">手边预留</div>
+              <div class="v">10黄 扣成绳环</div>
+            </div>
+
+            <div class="s9-rev-card" id="s9-rev">
+              <div class="s9-rev-head">
+                <span class="s9-rev-title">第 3 练 · 依次换脚踩</span>
+                <span class="s9-mode-pill">全程不解扣</span>
+              </div>
+              <div class="s9-typing-area">
+                <span id="s9-line1"></span><span id="s9-caret1" class="s9-caret" style="display:none;"></span><br />
+                <span id="s9-line2"></span><span id="s9-caret2" class="s9-caret" style="display:none;"></span>
+              </div>
+              <div class="s9-rev-foot">
+                <span class="band-chip b40" style="font-size:17px;padding:7px 18px;">40蓝</span>
+                <span class="band-chip b10" style="font-size:17px;padding:7px 18px;">10黄</span>
+                <span class="band-chip b20" style="font-size:17px;padding:7px 18px;">20绿</span>
+                <span class="s9-hint-txt">不踩的绳子保持松弛</span>
+              </div>
+            </div>
+
+            <!-- 3 Cascading Practice Strips -->
+            <div class="s9-strip s9-strip-1" id="s9-strip-1">
+              <div class="s9-strip-top">
+                <span class="s9-strip-title">第 1 练 · 背 · 腹 · 臀腿 · 肩</span>
+                <span class="s9-strip-time">周三 6:15</span>
+              </div>
+              <div class="s9-strip-sub">1 号挂点 70 磅 → 5 号挂点 40 磅</div>
+              <div class="s9-strip-tag">40蓝 · 30红 · 10黄（卸 1 次杆 · 挪 1 次点）</div>
+            </div>
+
+            <div class="s9-strip s9-strip-2" id="s9-strip-2">
+              <div class="s9-strip-top">
+                <span class="s9-strip-title">第 2 练 · 背 · 胸 · 臀 · 腹</span>
+                <span class="s9-strip-time">周五 6:15</span>
+              </div>
+              <div class="s9-strip-sub">4 号划船 → 3 号夹胸 → 5 号脚环</div>
+              <div class="s9-strip-tag">20绿 · 30红 · 25紫 · 10黄（挪 1 点 · 卸 1 手柄）</div>
+            </div>
+
+            <div class="s9-strip s9-strip-3" id="s9-strip-3">
+              <div class="s9-strip-top">
+                <span class="s9-strip-title">第 3 练 · 背 · 手臂 · 肩 · 臀</span>
+                <span class="s9-strip-time">周日 晚上</span>
+              </div>
+              <div class="s9-strip-sub">三绳同杆依次踩 40 / 10 / 20 磅</div>
+              <div class="s9-strip-tag">只卸 20绿 坐姿举肩 · 10黄绳环髋外展</div>
+            </div>
+          </div>
+
+          <div class="s9-bottom-caption">
+            <span class="dot-caption">放空的绳子收好别缠脚，换脚踩之前先看一眼颜色。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 10: KINETIC TITLE 4 (29.38s - 31.28s)
+           ======================================================== -->
+      <section class="scene title-scene" id="s10">
+        <div class="title-stack" id="s10-stack">
+          <div class="t-line">
+            <span class="t-seg" id="s10-seg1">你的训练，</span>
+            <span class="t-seg accent-text" id="s10-seg2" style="position: relative;">
+              零阻力
+              <span id="s10-underline" style="position: absolute; left: 0; right: 0; bottom: -10px; height: 4px; background: var(--accent); border-radius: 4px; transform-origin: center center;"></span>
+            </span>
+            <span class="t-seg" id="s10-seg3" style="margin-left: 8px;">开始。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SHOT 11: FINALE — DOF BLUR + 8 FLOATING CARDS + BANDFLOW
+           ======================================================== -->
+      <section class="scene" id="s11">
+        <div class="s11-bg-blur-layer" id="s11-bg-blur">
+          <div class="s11-bg-nav-ghost"></div>
+          <div class="s11-bg-hero-copy">
+            <h2>练前一次挂满，<br />中途绝不解扣。</h2>
+            <div class="s11-bg-cta"></div>
+          </div>
+        </div>
+
+        <div class="s11-crisp-nav" id="s11-nav">
+          <div class="pill-nav">
+            <div class="nav-brand">
+              <svg viewBox="0 0 36 22" width="30" height="19" fill="none">
+                <path d="M 3 15 Q 18 1 33 15" stroke="#26211D" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M 8 19 Q 18 9 28 19" stroke="#D0621F" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span>BandFlow</span>
+            </div>
+            <div class="nav-links">
+              <span>预挂原则</span>
+              <span>装备清单</span>
+              <span>三练排期</span>
+              <span>装法图解</span>
+            </div>
+            <div class="nav-right">
+              <div class="nav-lang">
+                <span>第 1 练</span>
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="#5D554F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="nav-login">三/五/日</span>
+              <span class="btn-accent" style="padding: 10px 22px; font-size: 14px;">看装法</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrival Accent Pulse Glows -->
+        <div class="float-glow" id="fg-1" style="left: 190px; top: 280px;"></div>
+        <div class="float-glow" id="fg-2" style="left: 1470px; top: 260px;"></div>
+        <div class="float-glow" id="fg-3" style="left: 160px; top: 720px;"></div>
+        <div class="float-glow" id="fg-4" style="left: 930px; top: 820px;"></div>
+        <div class="float-glow" id="fg-5" style="left: 1520px; top: 760px;"></div>
+
+        <!-- 8 Floating 3D-Tilted Miniature Cards (100% Resistance Band Content) -->
+        <!-- Card 1: Top-left Pre-rig Principle -->
+        <div class="float-card" id="fc-1" style="left: 446px; top: 92px; width: 204px; padding: 16px 18px;">
+          <div style="font-size: 22px; font-weight: 800; line-height: 1.16; color: #221D1A;">不是练完再拆扣。<br />而是提前预挂好。</div>
+          <div style="margin-top: 14px; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 8px; font-size: 9.5px; color: #6E655D; line-height: 1.9;">
+            <div><span style="color:#D0621F;font-weight:700;">01</span> 一次挂满绳子</div>
+            <div><span style="color:#D0621F;font-weight:700;">02</span> 放空不受力</div>
+            <div><span style="color:#D0621F;font-weight:700;">03</span> 同扣预挂配件</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Mid-left Practice 1 Anchor 1 Card -->
+        <div class="float-card" id="fc-2" style="left: 106px; top: 274px; width: 382px; padding: 22px 24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span style="font-size:13px;font-weight:700;color:#5D554F;">第 1 练 · 1 号挂点</span>
+            <span style="background:#221D1A;color:#fff;font-size:10px;padding:4px 11px;border-radius:999px;font-weight:700;">70 磅</span>
+          </div>
+          <div style="font-size:16px;font-weight:700;line-height:1.45;color:#221D1A;margin-bottom:16px;">40蓝 + 30红 一次扣上杆子，<br />同扣预挂 1 个手柄先不受力。</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="band-chip b40" style="font-size:10px;padding:3px 9px;">40蓝</span>
+            <span class="band-chip b30" style="font-size:10px;padding:3px 9px;">30红</span>
+            <span style="font-size:10px;color:#8D837B;">高位下拉 → 卷腹</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Bottom-left Step 02 -->
+        <div class="float-card" id="fc-3" style="left: 120px; top: 724px; width: 252px; height: 164px; padding: 20px 22px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <span style="font-size:11px;font-weight:700;color:#D0621F;">02</span>
+            <span style="width:40px;height:40px;border-radius:50%;background:#FBE9DD;color:#D0621F;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">放空</span>
+          </div>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#221D1A;">放空不受力</div>
+            <div style="font-size:12px;color:#8D837B;margin-top:4px;">踩哪根，哪根受力</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Bottom-mid-left Practice 3 Strip -->
+        <div class="float-card" id="fc-4" style="left: 416px; top: 896px; width: 392px; padding: 16px 20px; background: #FAF7F2;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:#221D1A;">第 3 练 · 背 · 手臂 · 肩 · 臀</span>
+            <span style="font-size:11px;color:#8D837B;">周日 晚上</span>
+          </div>
+          <div style="font-size:11px;color:#8D837B;margin-bottom:6px;">三绳同杆依次踩 40 / 10 / 20 磅</div>
+          <div style="font-size:11px;color:#D0621F;font-weight:600;">只卸 20绿 · 手环留在绳上</div>
+        </div>
+
+        <!-- Card 5: Bottom-center Today Session Card -->
+        <div class="float-card" id="fc-5" style="left: 888px; top: 808px; width: 304px; padding: 18px 20px; border: 1.5px solid rgba(34,29,26,0.12);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-size:11px;font-weight:700;color:#2A2420;">今日训练排期</span>
+            <span style="background:#E3F1E8;color:#3D8B5A;font-size:9px;padding:3px 8px;border-radius:999px;font-weight:700;">零解扣</span>
+          </div>
+          <div style="font-size:15px;font-weight:800;color:#221D1A;margin-bottom:4px;">今天练第 2 练</div>
+          <div style="font-size:10px;color:#8D837B;margin-bottom:10px;">背 · 胸 · 臀 · 腹 · 8 个动作</div>
+          <div style="background:#F5F1EA;border-radius:10px;padding:10px 12px;font-size:10px;color:#5D554F;margin-bottom:14px;">
+            <span style="color:#D0621F;font-weight:700;">4 号 & 5 号挂点</span><br />20绿+30红、10黄预挂脚环、25紫双脚环
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;color:#5D554F;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#D0621F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">✓</span>
+            <span>周三 · 周五早 6:15 · 周日七点前练完</span>
+          </div>
+        </div>
+
+        <!-- Card 6: Top-right Swap 1 Card -->
+        <div class="float-card" id="fc-6" style="left: 1436px; top: 244px; width: 356px; padding: 20px 22px;">
+          <div style="font-size:10px;font-weight:700;color:#D0621F;margin-bottom:10px;">换 ① · 只卸杆子不解扣</div>
+          <div style="font-size:14px;font-weight:700;color:#221D1A;margin-bottom:10px;">宽距高位下拉 → 卷腹下拉</div>
+          <div style="display:flex;gap:6px;margin-bottom:14px;">
+            <span class="band-chip b40" style="font-size:10px;padding:2px 9px;">40蓝</span>
+            <span class="band-chip b30" style="font-size:10px;padding:2px 9px;">30红</span>
+            <span class="band-chip b-pre" style="font-size:10px;padding:1px 9px;">预挂手柄</span>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:#2A2420;margin-bottom:8px;">直接拿起来做</div>
+          <div style="background:#F5F1EA;border-radius:10px;padding:10px 12px;font-size:11px;color:#5D554F;">手柄练前已扣在 40蓝 同一个绳扣上。</div>
+        </div>
+
+        <!-- Card 7: Bottom-right-mid Practice 1 Strip -->
+        <div class="float-card" id="fc-7" style="left: 1312px; top: 754px; width: 256px; padding: 14px 18px; background: #FAF7F2;">
+          <div style="font-size:14px;font-weight:700;color:#221D1A;margin-bottom:4px;">第 1 练 · 背 · 腹 · 臀腿</div>
+          <div style="font-size:10px;color:#8D837B;margin-bottom:6px;">周三 6:15 · 70 / 40 / 10 磅</div>
+          <div style="font-size:10px;color:#D0621F;font-weight:600;">40蓝 · 30红 · 10黄</div>
+        </div>
+
+        <!-- Card 8: Bottom-right Dark Band Profile Mini -->
+        <div class="float-card" id="fc-8" style="left: 1546px; top: 726px; width: 152px; height: 280px; padding: 14px; background: #1C1917; color: #fff; border-color: rgba(255,255,255,0.08); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:11px;font-weight:700;">装备画像</div>
+            <div style="font-size:8px;color:#968C84;margin-top:2px;">6 根绳 · 135 磅</div>
+          </div>
+          <div style="position:relative;width:72px;height:72px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 72 72" width="72" height="72">
+              <circle cx="36" cy="36" r="26" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" />
+              <circle cx="36" cy="36" r="26" fill="none" stroke="#D0621F" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="48" stroke-linecap="round" transform="rotate(-90 36 36)" />
+            </svg>
+            <span style="position:absolute;font-size:16px;font-weight:700;">22</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="height:4px;border-radius:4px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:92%;height:100%;background:#2F6FD6;"></div></div>
+            <div style="height:4px;border-radius:4px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:72%;height:100%;background:#D23B3B;"></div></div>
+            <div style="height:4px;border-radius:4px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:58%;height:100%;background:#8A4FC6;"></div></div>
+            <div style="height:4px;border-radius:4px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:46%;height:100%;background:#3AA35A;"></div></div>
+          </div>
+          <div style="background:#262220;border-radius:8px;padding:8px;font-size:7.5px;color:#968C84;line-height:1.4;">5 挂点门锚带 · 全程不解扣</div>
+        </div>
+
+        <!-- Center Giant Finale Wordmark -->
+        <div class="s11-center-lockup">
+          <div class="s11-wordmark" id="s11-wordmark"></div>
+          <div class="s11-underline" id="s11-underline"></div>
+          <div class="s11-tagline" id="s11-tagline">弹力绳装备表 · 一次挂满，全程不解扣</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Upbeat instrumental BGM synced to master timeline -->
+  <audio id="bgm" preload="auto" src="/assets/writebridge-bgm.mp3"></audio>
+
+  <button class="audio-unlock-badge hidden" id="audio-unlock-badge" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    <span>点击开启配乐</span>
+  </button>
+
+  <!-- Minimal Playback Transport Bar (outside virtual camera) -->
+  <div class="hud" id="hud">
+    <button class="hud-btn accent" id="btn-play" title="播放 / 暂停 (Space)" type="button">
+      <svg id="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <svg id="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+    </button>
+
+    <button class="hud-btn" id="btn-replay" title="重播 (R)" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+    </button>
+
+    <div class="hud-scrubber" id="scrubber">
+      <div class="hud-track" id="scrub-track">
+        <div class="hud-fill" id="scrub-fill"></div>
+        <div class="hud-thumb" id="scrub-thumb"></div>
+      </div>
+    </div>
+
+    <div class="hud-time" id="hud-time">00:00.0 / 00:36.2</div>
+
+    <button class="hud-btn" id="btn-mute" title="静音 / 取消静音 (M)" type="button">
+      <svg id="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg id="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+
+    <div class="hud-shot-label" id="hud-shot">S01 品牌开场</div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DURATION = 36.17;
+      const SHOTS = [
+        { t: 0.0,  label: 'S01 品牌开场' },
+        { t: 2.75, label: 'S02 聚光推进' },
+        { t: 7.30, label: 'S03 字幕强调' },
+        { t: 9.00, label: 'S04 3D 四步展开' },
+        { t: 15.40, label: 'S05 零解扣切换' },
+        { t: 18.85, label: 'S06 切换翻页' },
+        { t: 20.48, label: 'S07 三练与画像' },
+        { t: 24.12, label: 'S08 循环字幕' },
+        { t: 25.70, label: 'S09 同杆换脚踩' },
+        { t: 29.40, label: 'S10 零阻字幕' },
+        { t: 31.22, label: 'S11 景深终章' },
+      ];
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const norm = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInCubic = (x) => x * x * x;
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+      const easeInOutQuart = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+      const easeOutBack = (x, s = 1.45) => {
+        const c3 = s + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+      };
+
+      // Split BandFlow wordmark into characters
+      const WORDMARK = 'BandFlow';
+      const s1Wordmark = document.getElementById('s1-wordmark');
+      const s11Wordmark = document.getElementById('s11-wordmark');
+      const s1Chars = [];
+      const s11Chars = [];
+
+      WORDMARK.split('').forEach((ch) => {
+        const sp1 = document.createElement('span');
+        sp1.className = 'wm-char';
+        sp1.textContent = ch;
+        s1Wordmark.appendChild(sp1);
+        s1Chars.push(sp1);
+
+        const sp2 = document.createElement('span');
+        sp2.className = 'wm-char';
+        sp2.textContent = ch;
+        s11Wordmark.appendChild(sp2);
+        s11Chars.push(sp2);
+      });
+
+      const scrubTrack = document.getElementById('scrub-track');
+      SHOTS.forEach((s) => {
+        if (s.t <= 0) return;
+        const tick = document.createElement('div');
+        tick.className = 'hud-tick';
+        tick.style.left = `${(s.t / DURATION) * 100}%`;
+        scrubTrack.appendChild(tick);
+      });
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        stage: $('stage'),
+        s1: $('s1'), s1Group: $('s1-group'), s1Arc: $('s1-arc'), s1ArcTop: $('s1-arc-top'),
+        s1ArcBot: $('s1-arc-bot'), s1Dashes: $('s1-dashes'), s1SubText: $('s1-sub-text'), s1Cursor: $('s1-cursor'),
+
+        s2: $('s2'), s2Cam: $('s2-camera'), s2Ghost: $('s2-ghost-card'), s2Laser: $('s2-laser-rect'),
+        s2Spot: $('s2-spotlight'), s2Wash: $('s2-wash'),
+
+        s3: $('s3'), s3Stack: $('s3-stack'), s3Seg1: $('s3-seg1'), s3Seg2: $('s3-seg2'),
+        s3Seg3: $('s3-seg3'), s3Under: $('s3-underline'),
+
+        s4: $('s4'), s4DarkBg: $('s4-dark-bg'), s4Cam: $('s4-camera'), s4Plane: $('s4-plane'),
+        s4LightSurf: $('s4-light-surface'), s4Header: $('s4-header'), s4ConnLine: $('s4-conn-line'),
+        s4Card1: $('s4-card-1'), s4Card2: $('s4-card-2'), s4Card3: $('s4-card-3'), s4Card4: $('s4-card-4'),
+        s4Card3Ripple: $('s4-card3-ripple'), s4BotInfo: $('s4-bottom-info'), s4DarkFoot: $('s4-dark-footer'),
+
+        s5: $('s5'), s5Cam: $('s5-camera'), s5Left: $('s5-left'), s5Card1: $('s5-card1'), s5Card2: $('s5-card2'),
+
+        s6: $('s6'), s6Stack: $('s6-stack'), s6Seg1: $('s6-seg1'), s6Seg2: $('s6-seg2'),
+        s6Seg3: $('s6-seg3'), s6Under: $('s6-underline'), s6Sub: $('s6-sub'), s6Odo: $('s6-odo-track'),
+
+        s7: $('s7'), s7Cam: $('s7-camera'), s7TopBar: $('s7-top-bar'), s7Kpi: $('s7-kpi'),
+        s7KpiNum: $('s7-kpi-num'), s7Left: $('s7-left'), s7Board: $('s7-board'),
+        s7Row1: $('s7-row-1'), s7Row2: $('s7-row-2'), s7Row3: $('s7-row-3'), s7Row3Sweep: $('s7-row3-sweep'),
+        s7DonutArc: $('s7-donut-arc'), s7DonutNum: $('s7-donut-num'),
+        s7Bar1: $('s7-bar-1'), s7Bar2: $('s7-bar-2'), s7Bar3: $('s7-bar-3'), s7Bar4: $('s7-bar-4'),
+
+        s8: $('s8'), s8Stack: $('s8-stack'), s8Seg1: $('s8-seg1'), s8Seg2: $('s8-seg2'),
+        s8Seg3: $('s8-seg3'), s8Under: $('s8-underline'),
+
+        s9: $('s9'), s9Cam: $('s9-camera'), s9Origin: $('s9-origin'), s9Polished: $('s9-polished'),
+        s9Rev: $('s9-rev'), s9Line1: $('s9-line1'), s9Line2: $('s9-line2'),
+        s9Caret1: $('s9-caret1'), s9Caret2: $('s9-caret2'),
+        s9Strip1: $('s9-strip-1'), s9Strip2: $('s9-strip-2'), s9Strip3: $('s9-strip-3'),
+
+        s10: $('s10'), s10Stack: $('s10-stack'), s10Seg1: $('s10-seg1'), s10Seg2: $('s10-seg2'),
+        s10Seg3: $('s10-seg3'), s10Under: $('s10-underline'),
+
+        s11: $('s11'), s11BgBlur: $('s11-bg-blur'), s11Nav: $('s11-nav'),
+        s11Under: $('s11-underline'), s11Tagline: $('s11-tagline'),
+        fc: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => $('fc-' + i)),
+        fg: [1, 2, 3, 4, 5].map((i) => $('fg-' + i)),
+
+        hud: $('hud'), scrubFill: $('scrub-fill'), scrubThumb: $('scrub-thumb'),
+        hudTime: $('hud-time'), hudShot: $('hud-shot'),
+        btnPlay: $('btn-play'), iconPlay: $('icon-play'), iconPause: $('icon-pause'),
+        btnReplay: $('btn-replay'), btnMute: $('btn-mute'),
+        iconVolOn: $('icon-vol-on'), iconVolOff: $('icon-vol-off'),
+        audioUnlock: $('audio-unlock-badge'), bgm: $('bgm'),
+      };
+
+      const S1_SUB = '开练前一次挂满 · 全程不解扣';
+      const S9_L1 = '01 划船踩40蓝 → 02 弯举换踩10黄';
+      const S9_L2 = '03 提拉换踩20绿 → 04 举肩握手环';
+
+      const FINALE_CARDS = [
+        { delay: 31.65, dx: -160, dy: -120, rot: -1.6, freq: 1.35, amp: 5, phase: 0.2 },
+        { delay: 31.50, dx: -260, dy: -40,  rot: -4.2, freq: 1.15, amp: 7, phase: 1.1 },
+        { delay: 31.82, dx: -220, dy: 180,  rot: 2.8,  freq: 1.25, amp: 6, phase: 2.0 },
+        { delay: 32.02, dx: -120, dy: 210,  rot: 1.8,  freq: 1.40, amp: 5, phase: 2.8 },
+        { delay: 32.16, dx: 0,    dy: 220,  rot: 2.2,  freq: 1.10, amp: 6, phase: 3.6 },
+        { delay: 31.58, dx: 260,  dy: -70,  rot: 3.8,  freq: 1.20, amp: 7, phase: 4.3 },
+        { delay: 31.94, dx: 210,  dy: 160,  rot: -2.2, freq: 1.32, amp: 5, phase: 5.0 },
+        { delay: 31.74, dx: 240,  dy: 190,  rot: -1.8, freq: 1.18, amp: 7, phase: 5.7 },
+      ];
+
+      function fitStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / 1920, vh / 1080);
+        els.stage.style.transform = `scale(${scale})`;
+      }
+      fitStage();
+      window.addEventListener('resize', fitStage);
+
+      function setSceneVis(el, op) {
+        if (op <= 0.001) {
+          if (el.style.visibility !== 'hidden') {
+            el.style.visibility = 'hidden';
+            el.style.opacity = '0';
+          }
+          return false;
+        }
+        if (el.style.visibility !== 'visible') el.style.visibility = 'visible';
+        el.style.opacity = op.toFixed(4);
+        return true;
+      }
+
+      // ============================================================
+      // PURE DETERMINISTIC MASTER RENDER FUNCTION: renderAt(t)
+      // ============================================================
+      function renderAt(rawT) {
+        const t = clamp(rawT, 0, DURATION);
+
+        // SHOT 1: Brand Opening (0.00s - 2.82s)
+        const s1FadeOut = easeInCubic(norm(t, 2.38, 2.78));
+        const s1Op = t < 2.85 ? 1 - s1FadeOut : 0;
+        if (setSceneVis(els.s1, s1Op)) {
+          const arcIn = easeOutCubic(norm(t, 0.03, 0.42));
+          const arcOut = easeInCubic(norm(t, 0.88, 1.12));
+          const arcOp = clamp(arcIn * 1.4, 0, 1) * (1 - arcOut);
+          els.s1Arc.style.opacity = arcOp.toFixed(3);
+          els.s1Arc.style.transform = `translateX(-50%) translateY(${lerp(18, 0, arcIn) - arcOut * 14}px) scale(${lerp(0.82, 1.0, arcIn)})`;
+          els.s1ArcTop.setAttribute('stroke-dashoffset', (110 * (1 - arcIn)).toFixed(2));
+          const arcBotIn = easeOutCubic(norm(t, 0.14, 0.48));
+          els.s1ArcBot.setAttribute('stroke-dashoffset', (86 * (1 - arcBotIn)).toFixed(2));
+
+          s1Chars.forEach((ch, idx) => {
+            const cStart = 0.34 + idx * 0.072;
+            const p = easeOutCubic(norm(t, cStart, cStart + 0.24));
+            const blur = lerp(11, 0, p);
+            const tx = lerp(-12, 0, p);
+            const ty = lerp(12, 0, p);
+            ch.style.opacity = p.toFixed(3);
+            ch.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+            ch.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+          });
+
+          const dashIn = easeOutCubic(norm(t, 0.96, 1.18));
+          const dashOut = easeInCubic(norm(t, 1.38, 1.65));
+          els.s1Dashes.style.opacity = (dashIn * (1 - dashOut)).toFixed(3);
+
+          const typeP = norm(t, 0.84, 1.28);
+          const charCount = Math.floor(typeP * S1_SUB.length + 0.0001);
+          els.s1SubText.textContent = S1_SUB.slice(0, charCount);
+          if (t < 0.82) {
+            els.s1Cursor.style.opacity = '0';
+          } else if (t < 1.32) {
+            els.s1Cursor.style.opacity = '1';
+          } else {
+            const blink = Math.floor((t - 1.32) * 2.4) % 2 === 0 ? 1 : 0;
+            els.s1Cursor.style.opacity = t > 2.25 ? '0' : String(blink);
+          }
+
+          const gScale = lerp(1.0, 1.07, s1FadeOut);
+          const gBlur = lerp(0, 9, s1FadeOut);
+          els.s1Group.style.transform = `scale(${gScale.toFixed(4)})`;
+          els.s1Group.style.filter = gBlur > 0.15 ? `blur(${gBlur.toFixed(2)}px)` : 'none';
+        }
+
+        // SHOT 2: Hero Landing Page -> 3D Spotlight Lock + Perimeter Laser
+        const s2In = easeOutCubic(norm(t, 2.66, 3.06));
+        const s2Out = norm(t, 7.12, 7.36);
+        const s2Op = t >= 2.64 && t <= 7.42 ? s2In * (1 - s2Out) : 0;
+        if (setSceneVis(els.s2, s2Op)) {
+          const settleIn = easeOutCubic(norm(t, 2.66, 3.16));
+          const pushP = easeInOutCubic(norm(t, 3.68, 4.66));
+          const driftP = norm(t, 4.66, 7.15);
+
+          const camScale = lerp(0.95, 1.0, settleIn) + pushP * 1.92 + driftP * 0.10;
+          const camTx = lerp(0, -16, pushP) + lerp(0, -14, driftP);
+          const camTy = lerp(0, -322, pushP) + lerp(0, 6, driftP);
+          const rotY = lerp(0, 15.6, pushP) + lerp(0, -4.5, driftP);
+          const rotX = lerp(0, 5.8, pushP) + lerp(0, -1.6, driftP);
+          const rotZ = lerp(0, 1.5, pushP) + lerp(0, -0.4, driftP);
+
+          els.s2Cam.style.transform =
+            `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) ` +
+            `scale(${camScale.toFixed(4)}) translate3d(${camTx.toFixed(2)}px, ${camTy.toFixed(2)}px, 0)`;
+
+          els.s2Ghost.style.transform = `translate3d(${lerp(0, -16, pushP).toFixed(1)}px, ${lerp(0, 10, pushP).toFixed(1)}px, ${lerp(-10, -42, pushP).toFixed(1)}px)`;
+
+          const spotIn = easeInOutCubic(norm(t, 3.05, 4.05));
+          const spotR1 = lerp(34, 15, pushP);
+          const spotR2 = lerp(64, 34, pushP);
+          const spotX = lerp(50, 49.5, pushP) + Math.sin(driftP * Math.PI * 1.6) * 2.2;
+          const spotY = lerp(58, 52.0, pushP) + Math.cos(driftP * Math.PI * 1.2) * 1.4;
+          const dimAlpha = lerp(0.0, 0.36, spotIn);
+          els.s2Spot.style.background =
+            `radial-gradient(ellipse ${spotR2.toFixed(1)}% ${(spotR2 * 1.22).toFixed(1)}% at ${spotX.toFixed(1)}% ${spotY.toFixed(1)}%, ` +
+            `rgba(255,253,248,0) 0%, rgba(255,253,248,0) ${(spotR1 / spotR2 * 100).toFixed(1)}%, ` +
+            `rgba(72, 60, 50, ${(dimAlpha * 0.65).toFixed(3)}) 66%, rgba(58, 49, 42, ${dimAlpha.toFixed(3)}) 100%)`;
+
+          const laserIn = easeOutCubic(norm(t, 4.25, 4.55));
+          const laserOut = norm(t, 6.85, 7.15);
+          els.s2Laser.setAttribute('opacity', (laserIn * (1 - laserOut)).toFixed(3));
+          els.s2Laser.setAttribute('stroke-dashoffset', (-norm(t, 4.25, 7.15) * 2240).toFixed(1));
+
+          els.s2Wash.style.opacity = easeInCubic(norm(t, 6.82, 7.28)).toFixed(3);
+        }
+
+        // SHOT 3: Kinetic Title 1 (7.28s - 9.08s)
+        const s3In = norm(t, 7.28, 7.45);
+        const s3Out = easeInCubic(norm(t, 8.76, 9.06));
+        const s3Op = t >= 7.25 && t <= 9.10 ? s3In * (1 - s3Out) : 0;
+        if (setSceneVis(els.s3, s3Op)) {
+          const p1 = easeOutQuart(norm(t, 7.34, 7.72));
+          const p2 = easeOutQuart(norm(t, 7.48, 7.86));
+          const p3 = easeOutQuart(norm(t, 7.72, 8.10));
+          const pU = easeOutCubic(norm(t, 7.88, 8.26));
+
+          els.s3Seg1.style.opacity = p1.toFixed(3);
+          els.s3Seg1.style.transform = `translateY(${lerp(22, 0, p1).toFixed(1)}px)`;
+          els.s3Seg1.style.filter = p1 < 0.99 ? `blur(${lerp(8, 0, p1).toFixed(2)}px)` : 'none';
+
+          els.s3Seg2.style.opacity = p2.toFixed(3);
+          els.s3Seg2.style.transform = `translateY(${lerp(22, 0, p2).toFixed(1)}px)`;
+          els.s3Seg2.style.filter = p2 < 0.99 ? `blur(${lerp(10, 0, p2).toFixed(2)}px)` : 'none';
+
+          els.s3Seg3.style.opacity = p3.toFixed(3);
+          els.s3Seg3.style.transform = `translateY(${lerp(24, 0, p3).toFixed(1)}px)`;
+          els.s3Seg3.style.filter = p3 < 0.99 ? `blur(${lerp(8, 0, p3).toFixed(2)}px)` : 'none';
+
+          els.s3Under.style.transform = `scaleX(${pU.toFixed(4)})`;
+          els.s3Under.style.opacity = pU.toFixed(3);
+
+          const drift = lerp(0.985, 1.025, norm(t, 7.34, 8.85));
+          const exitBlur = lerp(0, 10, s3Out);
+          els.s3Stack.style.transform = `scale(${(drift + s3Out * 0.04).toFixed(4)})`;
+          els.s3Stack.style.filter = exitBlur > 0.1 ? `blur(${exitBlur.toFixed(2)}px)` : 'none';
+        }
+
+        // SHOT 4: 3D Stacked Deck -> Continuous Level & Fan-Out -> Card 03 Lock
+        const s4In = easeOutCubic(norm(t, 8.98, 9.24));
+        const s4Out = norm(t, 15.32, 15.52);
+        const s4Op = t >= 8.96 && t <= 15.56 ? s4In * (1 - s4Out) : 0;
+        if (setSceneVis(els.s4, s4Op)) {
+          const orbitP = easeInOutCubic(norm(t, 9.05, 10.32));
+          const levelP = easeInOutCubic(norm(t, 10.45, 12.15));
+          const lightP = easeInOutCubic(norm(t, 10.25, 11.20));
+          const holdDrift = norm(t, 12.15, 14.22);
+          const lockZoomP = easeInOutQuart(norm(t, 14.22, 15.44));
+
+          els.s4DarkBg.style.opacity = (1 - lightP).toFixed(3);
+          els.s4LightSurf.style.opacity = lightP.toFixed(3);
+
+          const planeRotX = lerp(lerp(36, 30, orbitP), 0, levelP);
+          const planeRotY = lerp(lerp(-6, 4, orbitP), 0, levelP);
+          const planeRotZ = lerp(lerp(-6, -3, orbitP), 0, levelP);
+          const pullbackDip = Math.sin(levelP * Math.PI) * -0.14;
+          const planeScale = lerp(1.62, 1.0, levelP) + pullbackDip;
+          const planeTy = lerp(-24, 0, levelP) + Math.sin(levelP * Math.PI) * -54;
+          els.s4Plane.style.transform =
+            `translate3d(0, ${planeTy.toFixed(1)}px, 0) ` +
+            `rotateX(${planeRotX.toFixed(2)}deg) rotateY(${planeRotY.toFixed(2)}deg) rotateZ(${planeRotZ.toFixed(2)}deg) ` +
+            `scale(${planeScale.toFixed(4)})`;
+
+          const camZoom = 1.0 + holdDrift * 0.055 + lockZoomP * 1.48;
+          const camTx = -lockZoomP * 188;
+          const camTy = lockZoomP * 22;
+          els.s4Cam.style.transform = `scale(${camZoom.toFixed(4)}) translate3d(${camTx.toFixed(1)}px, ${camTy.toFixed(1)}px, 0)`;
+
+          const uiIn = easeOutCubic(norm(t, 10.45, 11.35));
+          els.s4Header.style.opacity = uiIn.toFixed(3);
+          els.s4Header.style.transform = `translateY(${lerp(24, 0, uiIn).toFixed(1)}px)`;
+          els.s4BotInfo.style.opacity = easeOutCubic(norm(t, 10.95, 11.75)).toFixed(3);
+          els.s4DarkFoot.style.opacity = easeOutCubic(norm(t, 10.75, 11.45)).toFixed(3);
+
+          const lineDraw = easeInOutCubic(norm(t, 10.72, 11.85));
+          els.s4ConnLine.setAttribute('stroke-dashoffset', (1160 * (1 - lineDraw)).toFixed(1));
+          els.s4ConnLine.style.opacity = uiIn.toFixed(3);
+
+          const fan1 = easeOutBack(norm(t, 10.30, 11.15), 0.75);
+          const fanPackRight = easeInOutCubic(norm(t, 10.32, 11.02));
+          const fan2 = easeOutBack(norm(t, 10.96, 11.65), 0.85);
+          const fan3 = easeOutBack(norm(t, 11.06, 11.75), 0.85);
+          const fan4 = easeOutBack(norm(t, 11.12, 11.88), 0.85);
+
+          els.s4Card1.style.transform = `translate3d(${lerp(0, -564, fan1).toFixed(1)}px, ${lerp(0, -42, fan1).toFixed(1)}px, ${lerp(24, 0, fan1).toFixed(1)}px)`;
+
+          const c2MidX = lerp(4, 340, fanPackRight);
+          els.s4Card2.style.transform = `translate3d(${lerp(c2MidX, -188, fan2).toFixed(1)}px, ${lerp(10, 42, fan2).toFixed(1)}px, ${lerp(16, 0, fan2).toFixed(1)}px) rotateZ(${lerp(2.2, 0, fan2).toFixed(2)}deg)`;
+
+          const c3MidX = lerp(8, 360, fanPackRight);
+          els.s4Card3.style.transform = `translate3d(${lerp(c3MidX, 188, fan3).toFixed(1)}px, ${lerp(20, -42, fan3).toFixed(1)}px, ${lerp(8, 0, fan3).toFixed(1)}px) rotateZ(${lerp(4.2, 0, fan3).toFixed(2)}deg)`;
+
+          const c4MidX = lerp(12, 380, fanPackRight);
+          els.s4Card4.style.transform = `translate3d(${lerp(c4MidX, 564, fan4).toFixed(1)}px, ${lerp(30, 42, fan4).toFixed(1)}px, 0px) rotateZ(${lerp(6.0, 0, fan4).toFixed(2)}deg)`;
+
+          const glowP = easeOutCubic(norm(t, 14.18, 14.62));
+          if (glowP > 0.01) {
+            els.s4Card3.style.borderColor = `rgba(208, 98, 31, ${(0.12 + glowP * 0.82).toFixed(3)})`;
+            els.s4Card3.style.boxShadow =
+              `0 0 ${(glowP * 44).toFixed(1)}px rgba(208, 98, 31, ${(glowP * 0.30).toFixed(3)}), ` +
+              `0 22px 48px -12px rgba(28, 22, 18, 0.14)`;
+          } else {
+            els.s4Card3.style.borderColor = 'rgba(34, 29, 26, 0.06)';
+            els.s4Card3.style.boxShadow = '0 22px 48px -12px rgba(28, 22, 18, 0.12), 0 6px 16px -4px rgba(28, 22, 18, 0.06)';
+          }
+
+          const ripP = easeOutCubic(norm(t, 14.32, 15.12));
+          els.s4Card3Ripple.style.opacity = (Math.sin(ripP * Math.PI) * 0.75).toFixed(3);
+          els.s4Card3Ripple.style.transform = `scale(${lerp(0.6, 2.3, ripP).toFixed(3)})`;
+        }
+
+        // SHOT 5: Two-Stage Zero-Unclip Swap (15.38s - 18.92s)
+        const s5In = easeOutCubic(norm(t, 15.38, 15.62));
+        const s5Out = easeInCubic(norm(t, 18.62, 18.90));
+        const s5Op = t >= 15.36 && t <= 18.94 ? s5In * (1 - s5Out) : 0;
+        if (setSceneVis(els.s5, s5Op)) {
+          const scrollIn = easeOutQuart(norm(t, 15.38, 16.16));
+          const driftY = lerp(0, -28, norm(t, 16.16, 18.85));
+          els.s5Cam.style.transform = `translate3d(0, ${(lerp(240, 0, scrollIn) + driftY).toFixed(1)}px, 0)`;
+
+          const c1P = easeOutQuart(norm(t, 15.65, 16.28));
+          els.s5Card1.style.opacity = c1P.toFixed(3);
+          els.s5Card1.style.transform = `translate3d(0, ${lerp(56, 0, c1P).toFixed(1)}px, 0) scale(${lerp(0.95, 1, c1P).toFixed(4)})`;
+
+          const c2P = easeOutQuart(norm(t, 16.42, 17.08));
+          els.s5Card2.style.opacity = c2P.toFixed(3);
+          els.s5Card2.style.transform = `translate3d(${lerp(24, 0, c2P).toFixed(1)}px, ${lerp(72, 0, c2P).toFixed(1)}px, 0) scale(${lerp(0.94, 1, c2P).toFixed(4)})`;
+        }
+
+        // SHOT 6: Kinetic Title 2 + Odometer 01 -> 02 (18.84s - 20.54s)
+        const s6In = norm(t, 18.84, 19.04);
+        const s6Out = easeInCubic(norm(t, 20.28, 20.52));
+        const s6Op = t >= 18.82 && t <= 20.56 ? s6In * (1 - s6Out) : 0;
+        if (setSceneVis(els.s6, s6Op)) {
+          const p1 = easeOutQuart(norm(t, 18.88, 19.18));
+          const p2 = easeOutQuart(norm(t, 18.96, 19.28));
+          const p3 = easeOutQuart(norm(t, 19.22, 19.58));
+          const pU = easeOutCubic(norm(t, 19.34, 19.72));
+          const pSub = easeOutCubic(norm(t, 19.36, 19.66));
+          const odoP = easeInOutCubic(norm(t, 19.68, 19.96));
+
+          els.s6Seg1.style.opacity = p1.toFixed(3);
+          els.s6Seg1.style.transform = `translateY(${lerp(18, 0, p1).toFixed(1)}px)`;
+
+          els.s6Seg2.style.opacity = p2.toFixed(3);
+          els.s6Seg2.style.transform = `translateY(${lerp(18, 0, p2).toFixed(1)}px)`;
+          els.s6Seg2.style.filter = p2 < 0.99 ? `blur(${lerp(8, 0, p2).toFixed(2)}px)` : 'none';
+
+          els.s6Seg3.style.opacity = p3.toFixed(3);
+          els.s6Seg3.style.transform = `translateY(${lerp(18, 0, p3).toFixed(1)}px)`;
+          els.s6Seg3.style.filter = p3 < 0.99 ? `blur(${lerp(8, 0, p3).toFixed(2)}px)` : 'none';
+
+          els.s6Under.style.transform = `scaleX(${pU.toFixed(4)})`;
+          els.s6Under.style.opacity = pU.toFixed(3);
+
+          els.s6Sub.style.opacity = pSub.toFixed(3);
+          els.s6Sub.style.transform = `translateY(${lerp(14, 0, pSub).toFixed(1)}px)`;
+          els.s6Odo.style.transform = `translateY(${(-odoP * 30).toFixed(2)}px)`;
+
+          els.s6Stack.style.transform = `scale(${lerp(0.99, 1.02, norm(t, 18.88, 20.40)).toFixed(4)})`;
+        }
+
+        // SHOT 7: 3-Day Schedule + Band Profile + Synced Counter 0 -> 8 -> 16 -> 22
+        const s7In = easeOutCubic(norm(t, 20.46, 20.72));
+        const s7Out = easeInCubic(norm(t, 23.92, 24.16));
+        const s7Op = t >= 20.44 && t <= 24.20 ? s7In * (1 - s7Out) : 0;
+        if (setSceneVis(els.s7, s7Op)) {
+          const settle = easeOutQuart(norm(t, 20.48, 21.22));
+          const camScale = lerp(1.16, 1.0, settle) + norm(t, 21.22, 24.0) * 0.015;
+          els.s7Cam.style.transform = `scale(${camScale.toFixed(4)}) translate3d(${lerp(-64, 0, settle).toFixed(1)}px, ${lerp(34, 0, settle).toFixed(1)}px, 0)`;
+          els.s7TopBar.style.height = `${lerp(46, 14, settle).toFixed(1)}px`;
+
+          const r1 = easeOutQuart(norm(t, 21.24, 21.74));
+          const r2 = easeOutQuart(norm(t, 22.02, 22.52));
+          const r3 = easeOutQuart(norm(t, 22.82, 23.32));
+
+          els.s7Row1.style.opacity = r1.toFixed(3);
+          els.s7Row1.style.transform = `translate3d(0, ${lerp(28, 0, r1).toFixed(1)}px, 0)`;
+
+          els.s7Row2.style.opacity = r2.toFixed(3);
+          els.s7Row2.style.transform = `translate3d(0, ${lerp(28, 0, r2).toFixed(1)}px, 0)`;
+
+          els.s7Row3.style.opacity = r3.toFixed(3);
+          els.s7Row3.style.transform = `translate3d(0, ${lerp(28, 0, r3).toFixed(1)}px, 0)`;
+
+          els.s7Row3Sweep.style.transform = `scaleX(${lerp(0.15, 1, easeOutCubic(norm(t, 23.02, 23.58))).toFixed(4)})`;
+
+          // Real exercise counts across Practice 1 (8), Practice 2 (+8=16), Practice 3 (+6=22)
+          const step1Val = Math.round(lerp(0, 8, easeOutCubic(norm(t, 21.35, 21.72))));
+          const step2Val = Math.round(lerp(8, 16, easeOutCubic(norm(t, 22.15, 22.52))));
+          const step3Val = Math.round(lerp(16, 22, easeOutCubic(norm(t, 22.92, 23.32))));
+          const counterVal = t < 22.0 ? step1Val : t < 22.8 ? step2Val : step3Val;
+          els.s7KpiNum.textContent = String(counterVal);
+
+          const donutP = easeOutCubic(norm(t, 20.68, 22.45));
+          els.s7DonutArc.setAttribute('stroke-dashoffset', (351.86 * (1 - 0.68 * donutP)).toFixed(2));
+          els.s7DonutNum.textContent = '22';
+
+          els.s7Bar1.style.transform = `scaleX(${easeOutCubic(norm(t, 20.76, 21.65)).toFixed(4)})`;
+          els.s7Bar2.style.transform = `scaleX(${easeOutCubic(norm(t, 20.88, 21.78)).toFixed(4)})`;
+          els.s7Bar3.style.transform = `scaleX(${easeOutCubic(norm(t, 21.00, 21.92)).toFixed(4)})`;
+          els.s7Bar4.style.transform = `scaleX(${easeOutCubic(norm(t, 21.12, 22.05)).toFixed(4)})`;
+        }
+
+        // SHOT 8: Kinetic Title 3 (24.10s - 25.78s)
+        const s8In = norm(t, 24.10, 24.28);
+        const s8Out = easeInCubic(norm(t, 25.40, 25.74));
+        const s8Op = t >= 24.08 && t <= 25.80 ? s8In * (1 - s8Out) : 0;
+        if (setSceneVis(els.s8, s8Op)) {
+          const p1 = easeOutQuart(norm(t, 24.16, 24.48));
+          const p2 = easeOutQuart(norm(t, 24.34, 24.72));
+          const p3 = easeOutQuart(norm(t, 24.54, 24.88));
+          const pU = easeOutCubic(norm(t, 24.64, 25.02));
+
+          els.s8Seg1.style.opacity = p1.toFixed(3);
+          els.s8Seg1.style.transform = `translateY(${lerp(18, 0, p1).toFixed(1)}px)`;
+
+          els.s8Seg2.style.opacity = p2.toFixed(3);
+          els.s8Seg2.style.transform = `translateY(${lerp(18, 0, p2).toFixed(1)}px)`;
+          els.s8Seg2.style.filter = p2 < 0.99 ? `blur(${lerp(12, 0, p2).toFixed(2)}px)` : 'none';
+
+          els.s8Seg3.style.opacity = p3.toFixed(3);
+          els.s8Seg3.style.transform = `translateY(${lerp(18, 0, p3).toFixed(1)}px)`;
+          els.s8Seg3.style.filter = p3 < 0.99 ? `blur(${lerp(8, 0, p3).toFixed(2)}px)` : 'none';
+
+          els.s8Under.style.transform = `scaleX(${pU.toFixed(4)})`;
+
+          const drift = lerp(0.99, 1.025, norm(t, 24.16, 25.60));
+          const exitBlur = lerp(0, 10, s8Out);
+          els.s8Stack.style.transform = `scale(${drift.toFixed(4)})`;
+          els.s8Stack.style.filter = exitBlur > 0.1 ? `blur(${exitBlur.toFixed(2)}px)` : 'none';
+        }
+
+        // SHOT 9: Practice 3 Live Stepping Workbench + 3-Practice Cascade
+        const s9In = easeOutCubic(norm(t, 25.66, 25.98));
+        const s9Out = easeInCubic(norm(t, 29.18, 29.44));
+        const s9Op = t >= 25.64 && t <= 29.48 ? s9In * (1 - s9Out) : 0;
+        if (setSceneVis(els.s9, s9Op)) {
+          const camScale = lerp(0.96, 1.0, easeOutCubic(norm(t, 25.66, 26.25))) + norm(t, 26.25, 29.3) * 0.014;
+          els.s9Cam.style.transform = `scale(${camScale.toFixed(4)})`;
+
+          const totalChars = S9_L1.length + S9_L2.length;
+          const typedP = norm(t, 25.96, 27.48);
+          const count = Math.floor(typedP * totalChars + 0.0001);
+          const c1 = Math.min(count, S9_L1.length);
+          const c2 = Math.max(0, count - S9_L1.length);
+          els.s9Line1.textContent = S9_L1.slice(0, c1);
+          els.s9Line2.textContent = S9_L2.slice(0, c2);
+
+          const blinkOn = Math.floor(t * 2.5) % 2 === 0;
+          const typingActive = t >= 25.92 && t < 27.95;
+          if (typingActive && count <= S9_L1.length) {
+            els.s9Caret1.style.display = 'inline-block';
+            els.s9Caret2.style.display = 'none';
+            els.s9Caret1.style.opacity = '1';
+          } else if (typingActive) {
+            els.s9Caret1.style.display = 'none';
+            els.s9Caret2.style.display = 'inline-block';
+            els.s9Caret2.style.opacity = count < totalChars ? '1' : (blinkOn ? '1' : '0');
+          } else {
+            els.s9Caret1.style.display = 'none';
+            els.s9Caret2.style.display = 'none';
+          }
+
+          els.s9Polished.style.opacity = lerp(1, 0.35, easeInOutCubic(norm(t, 27.72, 28.20))).toFixed(3);
+
+          const st1 = easeOutBack(norm(t, 27.72, 28.22), 1.0);
+          const st2 = easeOutBack(norm(t, 27.92, 28.42), 1.0);
+          const st3 = easeOutBack(norm(t, 28.12, 28.62), 1.0);
+
+          els.s9Strip1.style.opacity = clamp(norm(t, 27.72, 27.98), 0, 1).toFixed(3);
+          els.s9Strip1.style.transform = `translate3d(${lerp(84, 0, st1).toFixed(1)}px, ${lerp(-18, 0, st1).toFixed(1)}px, 0) scale(${lerp(0.94, 1, st1).toFixed(4)})`;
+
+          els.s9Strip2.style.opacity = clamp(norm(t, 27.92, 28.18), 0, 1).toFixed(3);
+          els.s9Strip2.style.transform = `translate3d(${lerp(84, 0, st2).toFixed(1)}px, ${lerp(-12, 0, st2).toFixed(1)}px, 0) scale(${lerp(0.94, 1, st2).toFixed(4)})`;
+
+          els.s9Strip3.style.opacity = clamp(norm(t, 28.12, 28.38), 0, 1).toFixed(3);
+          els.s9Strip3.style.transform = `translate3d(${lerp(84, 0, st3).toFixed(1)}px, ${lerp(-8, 0, st3).toFixed(1)}px, 0) scale(${lerp(0.94, 1, st3).toFixed(4)})`;
+        }
+
+        // SHOT 10: Kinetic Title 4 (29.38s - 31.28s)
+        const s10In = norm(t, 29.38, 29.56);
+        const s10Out = easeInCubic(norm(t, 30.88, 31.24));
+        const s10Op = t >= 29.36 && t <= 31.30 ? s10In * (1 - s10Out) : 0;
+        if (setSceneVis(els.s10, s10Op)) {
+          const p1 = easeOutQuart(norm(t, 29.46, 29.78));
+          const p2 = easeOutQuart(norm(t, 29.74, 30.08));
+          const p3 = easeOutQuart(norm(t, 29.88, 30.22));
+          const pU = easeOutCubic(norm(t, 29.96, 30.36));
+
+          els.s10Seg1.style.opacity = p1.toFixed(3);
+          els.s10Seg1.style.transform = `translateY(${lerp(18, 0, p1).toFixed(1)}px)`;
+
+          els.s10Seg2.style.opacity = p2.toFixed(3);
+          els.s10Seg2.style.transform = `translateY(${lerp(18, 0, p2).toFixed(1)}px)`;
+          els.s10Seg2.style.filter = p2 < 0.99 ? `blur(${lerp(10, 0, p2).toFixed(2)}px)` : 'none';
+
+          els.s10Seg3.style.opacity = p3.toFixed(3);
+          els.s10Seg3.style.transform = `translateY(${lerp(18, 0, p3).toFixed(1)}px)`;
+
+          els.s10Under.style.transform = `scaleX(${pU.toFixed(4)})`;
+
+          const drift = lerp(0.99, 1.025, norm(t, 29.46, 31.10));
+          const exitBlur = lerp(0, 10, s10Out);
+          els.s10Stack.style.transform = `scale(${drift.toFixed(4)})`;
+          els.s10Stack.style.filter = exitBlur > 0.1 ? `blur(${exitBlur.toFixed(2)}px)` : 'none';
+        }
+
+        // SHOT 11: FINALE — DOF BLUR + 8 FLOATING CARDS + BANDFLOW
+        const s11In = easeOutCubic(norm(t, 31.18, 31.52));
+        const s11Op = t >= 31.16 ? s11In : 0;
+        if (setSceneVis(els.s11, s11Op)) {
+          const dofP = easeInOutCubic(norm(t, 31.26, 32.15));
+          els.s11BgBlur.style.filter = `blur(${lerp(1.5, 13.5, dofP).toFixed(2)}px)`;
+          els.s11BgBlur.style.transform = `scale(${lerp(1.06, 0.99, dofP).toFixed(4)})`;
+          els.s11BgBlur.style.opacity = lerp(0.86, 0.36, dofP).toFixed(3);
+
+          const navP = easeOutQuart(norm(t, 31.42, 32.02));
+          els.s11Nav.style.opacity = navP.toFixed(3);
+          els.s11Nav.style.transform = `translateX(-50%) translateY(${lerp(-24, 0, navP).toFixed(1)}px) scale(0.8)`;
+
+          FINALE_CARDS.forEach((cfg, idx) => {
+            const cardEl = els.fc[idx];
+            const enterRaw = norm(t, cfg.delay, cfg.delay + 0.72);
+            const enterP = easeOutBack(enterRaw, 1.12);
+            const op = clamp(enterRaw * 2.2, 0, 1);
+
+            const floatTime = Math.max(0, t - cfg.delay);
+            const floatFade = clamp(norm(t, cfg.delay + 0.4, cfg.delay + 1.1), 0, 1);
+            const fy = Math.sin(floatTime * cfg.freq + cfg.phase) * cfg.amp * floatFade;
+            const fRot = Math.cos(floatTime * cfg.freq * 0.7 + cfg.phase) * 0.65 * floatFade;
+
+            const tx = lerp(cfg.dx, 0, enterP);
+            const ty = lerp(cfg.dy, 0, enterP) + fy;
+            const sc = lerp(0.78, 1.0, enterP);
+            const rot = lerp(cfg.rot * 2.2, cfg.rot, enterP) + fRot;
+
+            cardEl.style.opacity = op.toFixed(3);
+            cardEl.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+          });
+
+          els.fg.forEach((glowEl, idx) => {
+            const gStart = 31.78 + idx * 0.16;
+            const gp = norm(t, gStart, gStart + 0.85);
+            glowEl.style.opacity = (Math.sin(gp * Math.PI) * 0.85).toFixed(3);
+            glowEl.style.transform = `scale(${lerp(0.65, 1.25, gp).toFixed(3)})`;
+          });
+
+          s11Chars.forEach((ch, idx) => {
+            const cStart = 32.78 + idx * 0.068;
+            const p = easeOutCubic(norm(t, cStart, cStart + 0.28));
+            const blur = lerp(12, 0, p);
+            ch.style.opacity = p.toFixed(3);
+            ch.style.transform = `translate3d(${lerp(-14, 0, p).toFixed(2)}px, ${lerp(10, 0, p).toFixed(2)}px, 0)`;
+            ch.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+          });
+
+          const uP = easeOutCubic(norm(t, 33.48, 33.96));
+          els.s11Under.style.transform = `scaleX(${uP.toFixed(4)})`;
+          els.s11Under.style.opacity = uP.toFixed(3);
+
+          const tagP = easeOutCubic(norm(t, 33.62, 34.18));
+          els.s11Tagline.style.opacity = tagP.toFixed(3);
+          els.s11Tagline.style.transform = `translateY(${lerp(18, 0, tagP).toFixed(1)}px)`;
+        }
+
+        // Update HUD
+        const pct = (t / DURATION) * 100;
+        els.scrubFill.style.width = `${pct.toFixed(3)}%`;
+        els.scrubThumb.style.left = `${pct.toFixed(3)}%`;
+        els.hudTime.textContent = `${fmtTime(t)} / ${fmtTime(DURATION)}`;
+
+        let activeShot = SHOTS[0].label;
+        for (let i = SHOTS.length - 1; i >= 0; i--) {
+          if (t >= SHOTS[i].t) {
+            activeShot = SHOTS[i].label;
+            break;
+          }
+        }
+        els.hudShot.textContent = activeShot;
+      }
+
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${s < 10 ? '0' : ''}${s.toFixed(1)}`;
+      }
+
+      // Single Master Clock & Synced Audio
+      let currentTime = 0;
+      let isPlaying = true;
+      let isMuted = false;
+      let audioUnlocked = false;
+      let lastRafTs = null;
+      let idleTimer = null;
+
+      function syncAudio(forceSeek = false) {
+        const audio = els.bgm;
+        if (!audio) return;
+        audio.muted = isMuted;
+        if (forceSeek || Math.abs(audio.currentTime - currentTime) > 0.18) {
+          try {
+            audio.currentTime = clamp(currentTime, 0, Math.max(0, (audio.duration || DURATION) - 0.05));
+          } catch (_) {}
+        }
+        if (isPlaying && !isMuted) {
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              audioUnlocked = true;
+              els.audioUnlock.classList.add('hidden');
+            }).catch(() => {
+              if (!isMuted) els.audioUnlock.classList.remove('hidden');
+            });
+          }
+        } else {
+          audio.pause();
+        }
+      }
+
+      function updatePlayUI() {
+        els.iconPlay.style.display = isPlaying ? 'none' : 'block';
+        els.iconPause.style.display = isPlaying ? 'block' : 'none';
+      }
+
+      function updateMuteUI() {
+        els.iconVolOn.style.display = isMuted ? 'none' : 'block';
+        els.iconVolOff.style.display = isMuted ? 'block' : 'none';
+        if (isMuted) els.audioUnlock.classList.add('hidden');
+      }
+
+      function play() {
+        if (currentTime >= DURATION - 0.05) currentTime = 0;
+        isPlaying = true;
+        lastRafTs = null;
+        updatePlayUI();
+        syncAudio(true);
+        bumpHudActivity();
+      }
+
+      function pause() {
+        isPlaying = false;
+        updatePlayUI();
+        els.bgm.pause();
+        els.hud.classList.remove('idle');
+      }
+
+      function seek(targetT) {
+        currentTime = clamp(targetT, 0, DURATION);
+        renderAt(currentTime);
+        syncAudio(true);
+      }
+
+      function replay() {
+        currentTime = 0;
+        isPlaying = true;
+        lastRafTs = null;
+        updatePlayUI();
+        renderAt(0);
+        syncAudio(true);
+        bumpHudActivity();
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        updateMuteUI();
+        syncAudio(true);
+      }
+
+      function tick(ts) {
+        if (isPlaying) {
+          if (lastRafTs !== null) {
+            const dt = Math.min((ts - lastRafTs) / 1000, 0.1);
+            currentTime += dt;
+            if (currentTime >= DURATION) {
+              currentTime = DURATION;
+              isPlaying = false;
+              updatePlayUI();
+              els.bgm.pause();
+              els.hud.classList.remove('idle');
+            }
+          }
+          lastRafTs = ts;
+          renderAt(currentTime);
+        } else {
+          lastRafTs = null;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function bumpHudActivity() {
+        els.hud.classList.remove('idle');
+        if (idleTimer) clearTimeout(idleTimer);
+        if (isPlaying) {
+          idleTimer = setTimeout(() => {
+            if (isPlaying) els.hud.classList.add('idle');
+          }, 2600);
+        }
+      }
+
+      els.btnPlay.addEventListener('click', (e) => { e.stopPropagation(); isPlaying ? pause() : play(); });
+      els.btnReplay.addEventListener('click', (e) => { e.stopPropagation(); replay(); });
+      els.btnMute.addEventListener('click', (e) => { e.stopPropagation(); toggleMute(); });
+      els.audioUnlock.addEventListener('click', (e) => { e.stopPropagation(); isMuted = false; updateMuteUI(); syncAudio(true); });
+
+      window.addEventListener('pointerdown', () => {
+        bumpHudActivity();
+        if (!audioUnlocked && isPlaying && !isMuted) syncAudio(true);
+      });
+      window.addEventListener('pointermove', bumpHudActivity);
+
+      let dragging = false;
+      function scrubFromClientX(clientX) {
+        const rect = scrubTrack.getBoundingClientRect();
+        seek(clamp((clientX - rect.left) / rect.width, 0, 1) * DURATION);
+      }
+
+      $('scrubber').addEventListener('pointerdown', (e) => { e.stopPropagation(); dragging = true; scrubFromClientX(e.clientX); });
+      window.addEventListener('pointermove', (e) => { if (dragging) scrubFromClientX(e.clientX); });
+      window.addEventListener('pointerup', () => { dragging = false; });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); isPlaying ? pause() : play(); }
+        else if (e.key === 'r' || e.key === 'R') replay();
+        else if (e.key === 'm' || e.key === 'M') toggleMute();
+        else if (e.key === 'ArrowRight') seek(currentTime + 1);
+        else if (e.key === 'ArrowLeft') seek(currentTime - 1);
+      });
+
+      window.__MOTION_LAB__ = {
+        getDuration: () => DURATION,
+        seek: (t) => {
+          isPlaying = false;
+          updatePlayUI();
+          els.bgm.pause();
+          els.hud.classList.add('idle');
+          els.audioUnlock.classList.add('hidden');
+          currentTime = clamp(t, 0, DURATION);
+          renderAt(currentTime);
+        },
+        play,
+        pause,
+        replay,
+      };
+
+      renderAt(0);
+      updatePlayUI();
+      updateMuteUI();
+      syncAudio(true);
+      bumpHudActivity();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

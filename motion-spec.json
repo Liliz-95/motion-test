@@ -1,0 +1,35 @@
+{
+  "schema": "motion-lab/1.0",
+  "mode": "transfer",
+  "title": "BandFlow 弹力绳装备表 — Motion Transfer",
+  "duration_s": 36.17,
+  "fps": 30,
+  "size": { "width": 1920, "height": 1080 },
+  "style": {
+    "palette": {
+      "canvas": "#F6F3EE",
+      "surface": "#FFFFFF",
+      "ink_primary": "#221D1A",
+      "accent_orange": "#D0621F",
+      "band_10_yellow": "#E8C01E",
+      "band_20_green": "#3AA35A",
+      "band_25_purple": "#8A4FC6",
+      "band_30_red": "#D23B3B",
+      "band_40_blue": "#2F6FD6",
+      "dark_panel": "#1C1917"
+    }
+  },
+  "shots": [
+    { "id": "s01", "start_s": 0.0, "end_s": 2.8, "intent": "Brand opening: dual tension-arc SVG + BandFlow blur-to-sharp wordmark + typed tagline '开练前一次挂满 · 全程不解扣'" },
+    { "id": "s02", "start_s": 2.7, "end_s": 7.35, "intent": "Overview landing page -> 3D spotlight push-in & orbiting perimeter laser locking onto Practice 1 Anchor #1 (70 lb: 40蓝 + 30红 + pre-rigged handle)" },
+    { "id": "s03", "start_s": 7.28, "end_s": 9.08, "intent": "Kinetic title: 练前一次挂满，中途 绝不解扣。" },
+    { "id": "s04", "start_s": 9.0, "end_s": 15.45, "intent": "Dark 3D stacked deck -> continuous plane level-out & 4-step wave fan-out (一次挂满 / 放空不受力 / 同扣预挂 / 极速切换) -> Card 03 glow & zoom lock" },
+    { "id": "s05", "start_s": 15.38, "end_s": 18.92, "intent": "Vertical scroll into Zero-Unclip Swap 1 (before: 70lb pulldown with pre-rigged handle -> after: 40lb crunch pulldown)" },
+    { "id": "s06", "start_s": 18.84, "end_s": 20.54, "intent": "Kinetic title: 先 预挂，再切换。with rolling odometer 01 -> 02 次极速切换" },
+    { "id": "s07", "start_s": 20.46, "end_s": 24.20, "intent": "3-Day Schedule (Wed/Fri/Sun) + Dark Band Profile (6 bands / 135 lb / color bars) + synced KPI counter 0 -> 8 -> 16 -> 22 exercises" },
+    { "id": "s08", "start_s": 24.10, "end_s": 25.78, "intent": "Kinetic title: 三练循环，照着装 就行。" },
+    { "id": "s09", "start_s": 25.66, "end_s": 29.48, "intent": "Practice 3 live stepping sequence on single bar (40蓝 -> 10黄 -> 20绿 -> handles) + 3-practice cascading strips" },
+    { "id": "s10", "start_s": 29.38, "end_s": 31.28, "intent": "Kinetic title: 你的训练，零阻力 开始。" },
+    { "id": "s11", "start_s": 31.18, "end_s": 36.17, "intent": "Finale: DOF blurred hero backdrop + 8 tilted floating BandFlow equipment/schedule cards + center BandFlow wordmark reveal" }
+  ]
+}
